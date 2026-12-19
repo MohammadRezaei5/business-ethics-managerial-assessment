@@ -1,1445 +1,1595 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>آزمون سنجش اخلاق مدیریتی</title>
     <!-- بارگذاری فونت استاندارد و خوانای فارسی وزیرمتن -->
-    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
-    
+    <link
+      href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css"
+      rel="stylesheet"
+      type="text/css"
+    />
+
     <!-- =====================================================================
          بخش ۱: استایل‌ها (معادل فایل style.css)
          ===================================================================== -->
     <style>
-        :root {
-            --bg-body: #f4f7f9;
-            --bg-card: #ffffff;
-            --primary-color: #1e40af;
-            --primary-hover: #1e3a8a;
-            --primary-light: #eff6ff;
-            --secondary-color: #64748b;
-            --text-main: #1e293b;
-            --text-muted: #64748b;
-            --border-color: #e2e8f0;
-            --success-color: #059669;
-            --warning-color: #d97706;
-            --danger-color: #dc2626;
-            --radius-lg: 16px;
-            --radius-md: 10px;
-            --shadow-sm: 0 4px 20px rgba(15, 23, 42, 0.06);
-            --transition: all 0.25s ease;
-        }
+      :root {
+        --bg-body: #f4f7f9;
+        --bg-card: #ffffff;
+        --primary-color: #1e40af;
+        --primary-hover: #1e3a8a;
+        --primary-light: #eff6ff;
+        --secondary-color: #64748b;
+        --text-main: #1e293b;
+        --text-muted: #64748b;
+        --border-color: #e2e8f0;
+        --success-color: #059669;
+        --warning-color: #d97706;
+        --danger-color: #dc2626;
+        --radius-lg: 16px;
+        --radius-md: 10px;
+        --shadow-sm: 0 4px 20px rgba(15, 23, 42, 0.06);
+        --transition: all 0.25s ease;
+      }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
-        }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family:
+          "Vazirmatn",
+          system-ui,
+          -apple-system,
+          sans-serif;
+      }
 
-        body {
-            background-color: var(--bg-body);
-            color: var(--text-main);
-            line-height: 1.7;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-        }
+      body {
+        background-color: var(--bg-body);
+        color: var(--text-main);
+        line-height: 1.7;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+      }
 
-        .app-container {
-            width: 100%;
-            max-width: 1120px;
-            background-color: var(--bg-card);
-            border-radius: var(--radius-lg);
-            box-shadow: var(--shadow-sm);
-            border: 1px solid var(--border-color);
-            overflow: hidden;
-            transition: var(--transition);
-        }
+      .app-container {
+        width: 100%;
+        max-width: 1120px;
+        background-color: var(--bg-card);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-sm);
+        border: 1px solid var(--border-color);
+        overflow: hidden;
+        transition: var(--transition);
+      }
 
-        /* مدیریت نمایش صفحات */
-        .view-section {
-            display: none;
-            padding: 36px 40px;
-            animation: fadeIn 0.3s ease-in-out;
-        }
+      /* مدیریت نمایش صفحات */
+      .view-section {
+        display: none;
+        padding: 36px 40px;
+        animation: fadeIn 0.3s ease-in-out;
+      }
 
-        .view-section.active {
-            display: block;
-        }
+      .view-section.active {
+        display: block;
+      }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(6px);
         }
-
-        /* صفحه ورود (رمز عبور) */
-        .login-header {
-            text-align: center;
-            margin-bottom: 28px;
+        to {
+          opacity: 1;
+          transform: translateY(0);
         }
+      }
 
-        .login-badge {
-            display: inline-block;
-            background-color: var(--primary-light);
-            color: var(--primary-color);
-            font-size: 0.85rem;
-            font-weight: 600;
-            padding: 4px 14px;
-            border-radius: 50px;
-            margin-bottom: 12px;
+      /* صفحه ورود (رمز عبور) */
+      .login-header {
+        text-align: center;
+        margin-bottom: 28px;
+      }
+
+      .login-badge {
+        display: inline-block;
+        background-color: var(--primary-light);
+        color: var(--primary-color);
+        font-size: 0.85rem;
+        font-weight: 600;
+        padding: 4px 14px;
+        border-radius: 50px;
+        margin-bottom: 12px;
+      }
+
+      .login-header h1 {
+        font-size: 1.6rem;
+        font-weight: 800;
+        color: var(--text-main);
+        margin-bottom: 8px;
+      }
+
+      .login-header p {
+        color: var(--text-muted);
+        font-size: 0.95rem;
+      }
+
+      .form-group {
+        max-width: 380px;
+        margin: 0 auto;
+      }
+
+      .input-wrapper {
+        position: relative;
+        margin-bottom: 14px;
+      }
+
+      .password-input {
+        width: 100%;
+        padding: 13px 16px;
+        font-size: 1rem;
+        border: 1.5px solid var(--border-color);
+        border-radius: var(--radius-md);
+        outline: none;
+        text-align: center;
+        letter-spacing: 2px;
+        transition: var(--transition);
+      }
+
+      .password-input:focus {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.12);
+      }
+
+      .error-text {
+        color: var(--danger-color);
+        font-size: 0.88rem;
+        text-align: center;
+        min-height: 24px;
+        margin-bottom: 12px;
+        font-weight: 500;
+      }
+
+      /* دکمه‌ها */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 24px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        border-radius: var(--radius-md);
+        border: none;
+        cursor: pointer;
+        transition: var(--transition);
+        user-select: none;
+      }
+
+      .btn-primary {
+        background-color: var(--primary-color);
+        color: #ffffff;
+      }
+
+      .btn-primary:hover:not(:disabled) {
+        background-color: var(--primary-hover);
+      }
+
+      .btn-secondary {
+        background-color: #f1f5f9;
+        color: var(--text-main);
+      }
+
+      .btn-secondary:hover:not(:disabled) {
+        background-color: #e2e8f0;
+      }
+
+      .btn-success {
+        background-color: var(--success-color);
+        color: #ffffff;
+      }
+
+      .btn-success:hover:not(:disabled) {
+        background-color: #047857;
+      }
+
+      .btn:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+
+      .btn-full {
+        width: 100%;
+      }
+
+      /* هدر و نوار پیشرفت آزمون */
+      .quiz-top-bar {
+        margin-bottom: 20px;
+      }
+
+      .progress-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.88rem;
+        color: var(--text-muted);
+        margin-bottom: 8px;
+        font-weight: 500;
+      }
+
+      .stage-label {
+        color: var(--primary-color);
+        font-weight: 700;
+      }
+
+      .progress-track {
+        width: 100%;
+        height: 7px;
+        background-color: #e2e8f0;
+        border-radius: 50px;
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background-color: var(--primary-color);
+        width: 0%;
+        border-radius: 50px;
+        transition: width 0.35s ease;
+      }
+
+      /* چیدمان عمودی: تصویر بالا، متن سؤال و گزینه‌ها پایین */
+      .question-split-layout {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .question-content-col {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .question-media-col {
+        width: 100%;
+        display: flex;
+        order: -1;
+      }
+
+      /* تصویر و محتوای سؤال */
+      .question-media {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        max-height: 150px;
+        background-color: #f8fafc;
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        border: 1px solid var(--border-color);
+        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      }
+
+      .question-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .question-topic {
+        display: inline-block;
+        align-self: flex-start;
+        font-size: 0.96rem;
+        font-weight: 800;
+        color: #c2410c;
+        background-color: #fff7ed;
+        border: 1px solid #fed7aa;
+        padding: 4px 14px;
+        border-radius: 50px;
+        margin-bottom: 12px;
+      }
+
+      .question-text {
+        font-size: 1.22rem;
+        font-weight: 700;
+        color: var(--text-main);
+        margin-bottom: 22px;
+        line-height: 1.8;
+      }
+
+      /* گزینه‌های پاسخ */
+      .options-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .options-list.two-columns {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .option-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 18px;
+        border: 1.5px solid var(--border-color);
+        border-radius: var(--radius-md);
+        background-color: #ffffff;
+        cursor: pointer;
+        transition: var(--transition);
+        text-align: right;
+      }
+
+      .option-item:hover {
+        border-color: #93c5fd;
+        background-color: #f8fafc;
+      }
+
+      .option-item.selected {
+        border-color: var(--primary-color);
+        background-color: var(--primary-light);
+        box-shadow: 0 2px 8px rgba(30, 64, 175, 0.08);
+      }
+
+      .option-radio {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        border: 2px solid #cbd5e1;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: var(--transition);
+      }
+
+      .option-item.selected .option-radio {
+        border-color: var(--primary-color);
+      }
+
+      .option-item.selected .option-radio::after {
+        content: "";
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background-color: var(--primary-color);
+      }
+
+      .option-label {
+        font-size: 1.04rem;
+        font-weight: 500;
+        color: var(--text-main);
+      }
+
+      /* نوار ناوبری پایین */
+      .quiz-footer {
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 12px;
+        margin-top: 24px;
+        padding-top: 18px;
+        border-top: 1px solid var(--border-color);
+      }
+
+      /* کادر هشدار اختصاصی (جایگزین alert) */
+      .toast-notice {
+        background-color: #fef2f2;
+        border: 1px solid #fecaca;
+        color: var(--danger-color);
+        padding: 12px 16px;
+        border-radius: var(--radius-md);
+        font-size: 0.9rem;
+        margin-bottom: 16px;
+        display: none;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .toast-notice.visible {
+        display: flex;
+      }
+
+      .unanswered-jump-btn {
+        background: var(--danger-color);
+        color: #fff;
+        border: none;
+        padding: 5px 12px;
+        border-radius: 6px;
+        font-size: 0.82rem;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+
+      /* صفحه نتیجه */
+      .result-card {
+        text-align: center;
+        padding: 12px 0;
+      }
+
+      .result-icon {
+        width: 68px;
+        height: 68px;
+        border-radius: 50%;
+        margin: 0 auto 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+      }
+
+      .result-level-badge {
+        display: inline-block;
+        padding: 6px 18px;
+        border-radius: 50px;
+        font-size: 0.9rem;
+        font-weight: 700;
+        margin-bottom: 12px;
+      }
+
+      .result-title {
+        font-size: 1.55rem;
+        font-weight: 800;
+        margin-bottom: 14px;
+      }
+
+      .result-score-box {
+        display: inline-block;
+        background-color: #f8fafc;
+        border: 1px solid var(--border-color);
+        padding: 8px 20px;
+        border-radius: var(--radius-md);
+        font-size: 0.92rem;
+        color: var(--text-muted);
+        margin-bottom: 20px;
+      }
+
+      .result-description {
+        font-size: 1.02rem;
+        color: var(--text-main);
+        line-height: 1.85;
+        max-width: 580px;
+        margin: 0 auto 28px;
+        background-color: #f8fafc;
+        padding: 20px;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border-color);
+      }
+
+      /* کلاس‌های رنگی سطوح نتیجه */
+      .level-high .result-icon {
+        background-color: #d1fae5;
+        color: var(--success-color);
+      }
+      .level-high .result-level-badge {
+        background-color: #d1fae5;
+        color: var(--success-color);
+      }
+      .level-high .result-title {
+        color: var(--success-color);
+      }
+
+      .level-mid .result-icon {
+        background-color: #fef3c7;
+        color: var(--warning-color);
+      }
+      .level-mid .result-level-badge {
+        background-color: #fef3c7;
+        color: var(--warning-color);
+      }
+      .level-mid .result-title {
+        color: var(--warning-color);
+      }
+
+      .level-low .result-icon {
+        background-color: #fee2e2;
+        color: var(--danger-color);
+      }
+      .level-low .result-level-badge {
+        background-color: #fee2e2;
+        color: var(--danger-color);
+      }
+      .level-low .result-title {
+        color: var(--danger-color);
+      }
+
+      /* صفحه شبیه‌سازی محاسبه نتیجه */
+      .calculating-card {
+        text-align: center;
+        padding: 36px 20px;
+        max-width: 480px;
+        margin: 0 auto;
+      }
+
+      .spinner-ring {
+        width: 64px;
+        height: 64px;
+        border: 5px solid var(--primary-light);
+        border-top-color: var(--primary-color);
+        border-radius: 50%;
+        margin: 0 auto 24px;
+        animation: spin 1s linear infinite;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
         }
+      }
 
-        .login-header h1 {
-            font-size: 1.6rem;
-            font-weight: 800;
-            color: var(--text-main);
-            margin-bottom: 8px;
-        }
+      .calc-title {
+        font-size: 1.35rem;
+        font-weight: 800;
+        color: var(--text-main);
+        margin-bottom: 10px;
+      }
 
-        .login-header p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-        }
+      .calc-status {
+        font-size: 0.98rem;
+        color: var(--primary-color);
+        font-weight: 600;
+        min-height: 28px;
+        margin-bottom: 22px;
+      }
 
-        .form-group {
-            max-width: 380px;
-            margin: 0 auto;
-        }
+      .calc-progress-track {
+        width: 100%;
+        height: 10px;
+        background-color: #e2e8f0;
+        border-radius: 50px;
+        overflow: hidden;
+        margin-bottom: 10px;
+      }
 
-        .input-wrapper {
-            position: relative;
-            margin-bottom: 14px;
-        }
+      .calc-progress-fill {
+        height: 100%;
+        width: 0%;
+        background-color: var(--primary-color);
+        border-radius: 50px;
+        transition: width 0.2s linear;
+      }
 
-        .password-input {
-            width: 100%;
-            padding: 13px 16px;
-            font-size: 1rem;
-            border: 1.5px solid var(--border-color);
-            border-radius: var(--radius-md);
-            outline: none;
-            text-align: center;
-            letter-spacing: 2px;
-            transition: var(--transition);
-        }
+      .calc-percent {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        font-weight: 700;
+      }
 
-        .password-input:focus {
-            border-color: var(--primary-color);
-            box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.12);
-        }
+      /* دکمه و مودال توضیحات آزمون در صفحه اول */
+      .login-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
 
-        .error-text {
-            color: var(--danger-color);
-            font-size: 0.88rem;
-            text-align: center;
-            min-height: 24px;
-            margin-bottom: 12px;
-            font-weight: 500;
-        }
+      .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background-color: rgba(15, 23, 42, 0.55);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        z-index: 1000;
+        animation: fadeIn 0.2s ease;
+      }
 
-        /* دکمه‌ها */
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 12px 24px;
-            font-size: 0.95rem;
-            font-weight: 600;
-            border-radius: var(--radius-md);
-            border: none;
-            cursor: pointer;
-            transition: var(--transition);
-            user-select: none;
-        }
+      .modal-overlay.open {
+        display: flex;
+      }
 
-        .btn-primary {
-            background-color: var(--primary-color);
-            color: #ffffff;
-        }
+      .modal-box {
+        background-color: var(--bg-card);
+        border-radius: var(--radius-lg);
+        max-width: 540px;
+        width: 100%;
+        padding: 28px 30px;
+        box-shadow: 0 20px 40px rgba(15, 23, 42, 0.18);
+        border: 1px solid var(--border-color);
+        text-align: right;
+      }
 
-        .btn-primary:hover:not(:disabled) {
-            background-color: var(--primary-hover);
-        }
+      .modal-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 16px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--border-color);
+      }
 
-        .btn-secondary {
-            background-color: #f1f5f9;
-            color: var(--text-main);
-        }
+      .modal-header h3 {
+        font-size: 1.2rem;
+        font-weight: 800;
+        color: var(--text-main);
+      }
 
-        .btn-secondary:hover:not(:disabled) {
-            background-color: #e2e8f0;
-        }
+      .modal-close-icon {
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        line-height: 1;
+        color: var(--text-muted);
+        cursor: pointer;
+        padding: 4px;
+      }
 
-        .btn-success {
-            background-color: var(--success-color);
-            color: #ffffff;
-        }
+      .modal-close-icon:hover {
+        color: var(--danger-color);
+      }
 
-        .btn-success:hover:not(:disabled) {
-            background-color: #047857;
-        }
+      .modal-body p {
+        font-size: 0.96rem;
+        color: var(--text-main);
+        margin-bottom: 14px;
+        line-height: 1.75;
+      }
 
-        .btn:disabled {
-            opacity: 0.45;
-            cursor: not-allowed;
-        }
+      .modal-stages-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 22px;
+      }
 
-        .btn-full {
-            width: 100%;
-        }
+      .modal-stages-list li {
+        background-color: #f8fafc;
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-md);
+        padding: 10px 14px;
+        font-size: 0.92rem;
+        line-height: 1.65;
+      }
 
-        /* هدر و نوار پیشرفت آزمون */
-        .quiz-top-bar {
-            margin-bottom: 20px;
-        }
+      .modal-stages-list strong {
+        color: var(--primary-color);
+        display: block;
+        margin-bottom: 2px;
+      }
 
-        .progress-meta {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.88rem;
-            color: var(--text-muted);
-            margin-bottom: 8px;
-            font-weight: 500;
-        }
-
-        .stage-label {
-            color: var(--primary-color);
-            font-weight: 700;
-        }
-
-        .progress-track {
-            width: 100%;
-            height: 7px;
-            background-color: #e2e8f0;
-            border-radius: 50px;
-            overflow: hidden;
-        }
-
-        .progress-fill {
-            height: 100%;
-            background-color: var(--primary-color);
-            width: 0%;
-            border-radius: 50px;
-            transition: width 0.35s ease;
-        }
-
-        /* چیدمان دو ستونه برای نمایش عریض (پروژکتور و دسکتاپ) */
+      @media (max-width: 860px) {
         .question-split-layout {
-            display: grid;
-            grid-template-columns: 1.25fr 1fr;
-            gap: 32px;
-            align-items: stretch;
+          gap: 20px;
         }
-
-        .question-content-col {
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .question-media-col {
-            width: 100%;
-            display: flex;
-        }
-
-        /* تصویر و محتوای سؤال */
         .question-media {
-            width: 100%;
-            height: 100%;
-            min-height: 360px;
-            background-color: #f8fafc;
-            border-radius: var(--radius-md);
-            overflow: hidden;
-            border: 1px solid var(--border-color);
-            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+          max-height: none;
         }
+      }
 
-        .question-media img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
+      @media (max-width: 600px) {
+        .view-section {
+          padding: 22px 18px;
         }
-
-        .question-topic {
-            display: inline-block;
-            align-self: flex-start;
-            font-size: 0.96rem;
-            font-weight: 800;
-            color: #c2410c;
-            background-color: #fff7ed;
-            border: 1px solid #fed7aa;
-            padding: 4px 14px;
-            border-radius: 50px;
-            margin-bottom: 12px;
+        .options-list.two-columns {
+          grid-template-columns: 1fr;
         }
-
+        .login-header h1 {
+          font-size: 1.35rem;
+        }
         .question-text {
-            font-size: 1.22rem;
-            font-weight: 700;
-            color: var(--text-main);
-            margin-bottom: 22px;
-            line-height: 1.8;
+          font-size: 1.05rem;
         }
-
-        /* گزینه‌های پاسخ */
-        .options-list {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .option-item {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 14px 18px;
-            border: 1.5px solid var(--border-color);
-            border-radius: var(--radius-md);
-            background-color: #ffffff;
-            cursor: pointer;
-            transition: var(--transition);
-            text-align: right;
-        }
-
-        .option-item:hover {
-            border-color: #93c5fd;
-            background-color: #f8fafc;
-        }
-
-        .option-item.selected {
-            border-color: var(--primary-color);
-            background-color: var(--primary-light);
-            box-shadow: 0 2px 8px rgba(30, 64, 175, 0.08);
-        }
-
-        .option-radio {
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            border: 2px solid #cbd5e1;
-            flex-shrink: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: var(--transition);
-        }
-
-        .option-item.selected .option-radio {
-            border-color: var(--primary-color);
-        }
-
-        .option-item.selected .option-radio::after {
-            content: '';
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background-color: var(--primary-color);
-        }
-
         .option-label {
-            font-size: 1.04rem;
-            font-weight: 500;
-            color: var(--text-main);
+          font-size: 0.95rem;
         }
-
-        /* نوار ناوبری پایین */
-        .quiz-footer {
-            display: flex;
-            justify-content: flex-start;
-            align-items: center;
-            gap: 12px;
-            margin-top: 24px;
-            padding-top: 18px;
-            border-top: 1px solid var(--border-color);
+        .btn {
+          padding: 11px 18px;
+          font-size: 0.9rem;
         }
-
-        /* کادر هشدار اختصاصی (جایگزین alert) */
-        .toast-notice {
-            background-color: #fef2f2;
-            border: 1px solid #fecaca;
-            color: var(--danger-color);
-            padding: 12px 16px;
-            border-radius: var(--radius-md);
-            font-size: 0.9rem;
-            margin-bottom: 16px;
-            display: none;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-        }
-
-        .toast-notice.visible {
-            display: flex;
-        }
-
-        .unanswered-jump-btn {
-            background: var(--danger-color);
-            color: #fff;
-            border: none;
-            padding: 5px 12px;
-            border-radius: 6px;
-            font-size: 0.82rem;
-            cursor: pointer;
-            white-space: nowrap;
-        }
-
-        /* صفحه نتیجه */
-        .result-card {
-            text-align: center;
-            padding: 12px 0;
-        }
-
-        .result-icon {
-            width: 68px;
-            height: 68px;
-            border-radius: 50%;
-            margin: 0 auto 18px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2rem;
-        }
-
-        .result-level-badge {
-            display: inline-block;
-            padding: 6px 18px;
-            border-radius: 50px;
-            font-size: 0.9rem;
-            font-weight: 700;
-            margin-bottom: 12px;
-        }
-
-        .result-title {
-            font-size: 1.55rem;
-            font-weight: 800;
-            margin-bottom: 14px;
-        }
-
-        .result-score-box {
-            display: inline-block;
-            background-color: #f8fafc;
-            border: 1px solid var(--border-color);
-            padding: 8px 20px;
-            border-radius: var(--radius-md);
-            font-size: 0.92rem;
-            color: var(--text-muted);
-            margin-bottom: 20px;
-        }
-
-        .result-description {
-            font-size: 1.02rem;
-            color: var(--text-main);
-            line-height: 1.85;
-            max-width: 580px;
-            margin: 0 auto 28px;
-            background-color: #f8fafc;
-            padding: 20px;
-            border-radius: var(--radius-md);
-            border: 1px solid var(--border-color);
-        }
-
-        /* کلاس‌های رنگی سطوح نتیجه */
-        .level-high .result-icon { background-color: #d1fae5; color: var(--success-color); }
-        .level-high .result-level-badge { background-color: #d1fae5; color: var(--success-color); }
-        .level-high .result-title { color: var(--success-color); }
-
-        .level-mid .result-icon { background-color: #fef3c7; color: var(--warning-color); }
-        .level-mid .result-level-badge { background-color: #fef3c7; color: var(--warning-color); }
-        .level-mid .result-title { color: var(--warning-color); }
-
-        .level-low .result-icon { background-color: #fee2e2; color: var(--danger-color); }
-        .level-low .result-level-badge { background-color: #fee2e2; color: var(--danger-color); }
-        .level-low .result-title { color: var(--danger-color); }
-
-        /* صفحه شبیه‌سازی محاسبه نتیجه */
-        .calculating-card {
-            text-align: center;
-            padding: 36px 20px;
-            max-width: 480px;
-            margin: 0 auto;
-        }
-
-        .spinner-ring {
-            width: 64px;
-            height: 64px;
-            border: 5px solid var(--primary-light);
-            border-top-color: var(--primary-color);
-            border-radius: 50%;
-            margin: 0 auto 24px;
-            animation: spin 1s linear infinite;
-        }
-
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-
-        .calc-title {
-            font-size: 1.35rem;
-            font-weight: 800;
-            color: var(--text-main);
-            margin-bottom: 10px;
-        }
-
-        .calc-status {
-            font-size: 0.98rem;
-            color: var(--primary-color);
-            font-weight: 600;
-            min-height: 28px;
-            margin-bottom: 22px;
-        }
-
-        .calc-progress-track {
-            width: 100%;
-            height: 10px;
-            background-color: #e2e8f0;
-            border-radius: 50px;
-            overflow: hidden;
-            margin-bottom: 10px;
-        }
-
-        .calc-progress-fill {
-            height: 100%;
-            width: 0%;
-            background-color: var(--primary-color);
-            border-radius: 50px;
-            transition: width 0.2s linear;
-        }
-
-        .calc-percent {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            font-weight: 700;
-        }
-
-        /* دکمه و مودال توضیحات آزمون در صفحه اول */
-        .login-actions {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .modal-overlay {
-            position: fixed;
-            inset: 0;
-            background-color: rgba(15, 23, 42, 0.55);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-            z-index: 1000;
-            animation: fadeIn 0.2s ease;
-        }
-
-        .modal-overlay.open {
-            display: flex;
-        }
-
-        .modal-box {
-            background-color: var(--bg-card);
-            border-radius: var(--radius-lg);
-            max-width: 540px;
-            width: 100%;
-            padding: 28px 30px;
-            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.18);
-            border: 1px solid var(--border-color);
-            text-align: right;
-        }
-
-        .modal-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 16px;
-            padding-bottom: 12px;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .modal-header h3 {
-            font-size: 1.2rem;
-            font-weight: 800;
-            color: var(--text-main);
-        }
-
-        .modal-close-icon {
-            background: none;
-            border: none;
-            font-size: 1.5rem;
-            line-height: 1;
-            color: var(--text-muted);
-            cursor: pointer;
-            padding: 4px;
-        }
-
-        .modal-close-icon:hover {
-            color: var(--danger-color);
-        }
-
-        .modal-body p {
-            font-size: 0.96rem;
-            color: var(--text-main);
-            margin-bottom: 14px;
-            line-height: 1.75;
-        }
-
-        .modal-stages-list {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            margin-bottom: 22px;
-        }
-
-        .modal-stages-list li {
-            background-color: #f8fafc;
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-md);
-            padding: 10px 14px;
-            font-size: 0.92rem;
-            line-height: 1.65;
-        }
-
-        .modal-stages-list strong {
-            color: var(--primary-color);
-            display: block;
-            margin-bottom: 2px;
-        }
-
-        @media (max-width: 860px) {
-            .question-split-layout {
-                grid-template-columns: 1fr;
-                gap: 20px;
-            }
-            /* در موبایل و تبلت، تصویر مجدداً بالای متن قرار می‌گیرد */
-            .question-media-col {
-                order: -1;
-            }
-            .question-media {
-                min-height: auto;
-                aspect-ratio: 16 / 9;
-            }
-        }
-
-        @media (max-width: 600px) {
-            .view-section {
-                padding: 22px 18px;
-            }
-            .login-header h1 {
-                font-size: 1.35rem;
-            }
-            .question-text {
-                font-size: 1.05rem;
-            }
-            .option-label {
-                font-size: 0.95rem;
-            }
-            .btn {
-                padding: 11px 18px;
-                font-size: 0.9rem;
-            }
-        }
+      }
     </style>
-</head>
-<body>
-
+  </head>
+  <body>
     <main class="app-container" id="app">
-        <!-- ۱. صفحه ورود و رمز عبور -->
-        <section id="login-view" class="view-section active">
-            <div class="login-header">
-                <span class="login-badge">ارزیابی تخصصی مدیریت</span>
-                <h1 id="exam-main-title">آیا شما یک مدیر اخلاق‌مدار هستید؟</h1>
-                <p id="exam-sub-title">آزمون سنجش اخلاق حرفه‌ای و مسئولیت‌پذیری در مدیریت کسب‌وکار</p>
-            </div>
-
-            <form id="login-form" class="form-group" novalidate>
-                <div class="input-wrapper">
-                    <input 
-                        type="password" 
-                        id="password-input" 
-                        class="password-input" 
-                        placeholder="رمز عبور آزمون را وارد کنید" 
-                        autocomplete="off"
-                        aria-label="رمز عبور آزمون"
-                    >
-                </div>
-                <div id="login-error" class="error-text" role="alert"></div>
-                <div class="login-actions">
-                    <button type="submit" class="btn btn-primary btn-full">ورود به آزمون</button>
-                    <button type="button" id="open-info-modal-btn" class="btn btn-secondary btn-full">توضیحات آزمون</button>
-                </div>
-            </form>
-        </section>
-
-        <!-- مودال توضیحات آزمون -->
-        <div id="exam-info-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-            <div class="modal-box">
-                <div class="modal-header">
-                    <h3 id="modal-title">درباره آزمون سنجش اخلاق مدیریتی</h3>
-                    <button type="button" id="close-info-modal-icon" class="modal-close-icon" aria-label="بستن">&times;</button>
-                </div>
-                <div class="modal-body">
-                    <p>این آزمون شامل <strong>۱۵ سؤال هدفمند</strong> است که میزان پایبندی شما به اصول اخلاقی در تصمیم‌گیری‌های مدیریتی را در سه مرحله متوالی ارزیابی می‌کند:</p>
-                    <ul class="modal-stages-list">
-                        <li>
-                            <strong>مرحله اول (۵ سؤال اول):</strong>
-                            سؤالات کوتاه و مفهومی با پاسخ «موافقم / مخالفم».
-                        </li>
-                        <li>
-                            <strong>مرحله دوم (۵ سؤال میانی):</strong>
-                             موقعیت‌های چالشی
-                        </li>
-                        <li>
-                            <strong>مرحله سوم (۵ سؤال پایانی):</strong>
-                             دوراهی‌های پیچیده اخلاقی
-                        </li>
-                    </ul>
-                    <button type="button" id="close-info-modal-btn" class="btn btn-primary btn-full">متوجه شدم</button>
-                </div>
-            </div>
+      <!-- ۱. صفحه ورود و رمز عبور -->
+      <section id="login-view" class="view-section active">
+        <div class="login-header">
+          <span class="login-badge">ارزیابی تخصصی مدیریت</span>
+          <h1 id="exam-main-title">آیا شما یک مدیر اخلاق‌مدار هستید؟</h1>
+          <p id="exam-sub-title">
+            آزمون سنجش اخلاق حرفه‌ای و مسئولیت‌پذیری در مدیریت کسب‌وکار
+          </p>
         </div>
 
-        <!-- ۲. صفحه اجرای آزمون (تک‌سؤالی) -->
-        <section id="quiz-view" class="view-section">
-            <div class="quiz-top-bar">
-                <div class="progress-meta">
-                    <span id="stage-indicator" class="stage-label">مرحله اول: باورهای اخلاقی</span>
-                    <span id="question-counter">سؤال ۱ از ۱۵</span>
-                </div>
-                <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="15" aria-valuenow="1">
-                    <div id="progress-fill" class="progress-fill"></div>
-                </div>
+        <form id="login-form" class="form-group" novalidate>
+          <div class="input-wrapper">
+            <input
+              type="password"
+              id="password-input"
+              class="password-input"
+              placeholder="رمز عبور آزمون را وارد کنید"
+              autocomplete="off"
+              aria-label="رمز عبور آزمون"
+            />
+          </div>
+          <div id="login-error" class="error-text" role="alert"></div>
+          <div class="login-actions">
+            <button type="submit" class="btn btn-primary btn-full">
+              ورود به آزمون
+            </button>
+            <button
+              type="button"
+              id="open-info-modal-btn"
+              class="btn btn-secondary btn-full"
+            >
+              توضیحات آزمون
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- مودال توضیحات آزمون -->
+      <div
+        id="exam-info-modal"
+        class="modal-overlay"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-title"
+      >
+        <div class="modal-box">
+          <div class="modal-header">
+            <h3 id="modal-title">درباره آزمون سنجش اخلاق مدیریتی</h3>
+            <button
+              type="button"
+              id="close-info-modal-icon"
+              class="modal-close-icon"
+              aria-label="بستن"
+            >
+              &times;
+            </button>
+          </div>
+          <div class="modal-body">
+            <p>
+              این آزمون شامل <strong>۱۰ سؤال هدفمند</strong> است که میزان
+              پایبندی شما به اصول اخلاقی در تصمیم‌گیری‌های مدیریتی را در دو
+              مرحله متوالی ارزیابی می‌کند:
+            </p>
+            <ul class="modal-stages-list">
+              <li>
+                <strong>مرحله اول (۵ سؤال اول):</strong>
+                سؤالات کوتاه و مفهومی با پاسخ «موافقم / مخالفم».
+              </li>
+              <li>
+                <strong>مرحله دوم (۵ سؤال پایانی):</strong>
+                موقعیت‌های چالشی
+              </li>
+            </ul>
+            <button
+              type="button"
+              id="close-info-modal-btn"
+              class="btn btn-primary btn-full"
+            >
+              متوجه شدم
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ۲. صفحه اجرای آزمون (تک‌سؤالی) -->
+      <section id="quiz-view" class="view-section">
+        <div class="quiz-top-bar">
+          <div class="progress-meta">
+            <span id="stage-indicator" class="stage-label"
+              >مرحله اول: باورهای اخلاقی</span
+            >
+            <span id="question-counter">سؤال ۱ از ۱۰</span>
+          </div>
+          <div
+            class="progress-track"
+            role="progressbar"
+            aria-valuemin="1"
+            aria-valuemax="10"
+            aria-valuenow="1"
+          >
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <!-- کادر پیام خطای پاسخ‌گویی ناقص -->
+        <div id="unanswered-notice" class="toast-notice" role="alert">
+          <span id="unanswered-message">لطفاً به همه سؤالات پاسخ دهید.</span>
+          <button
+            type="button"
+            id="jump-unanswered-btn"
+            class="unanswered-jump-btn"
+          >
+            مشاهده سؤال
+          </button>
+        </div>
+
+        <!-- چیدمان دو ستونه: سمت راست سؤال، گزینه‌ها و دکمه‌ها، سمت چپ تصویر تا پایین -->
+        <div class="question-split-layout">
+          <div class="question-content-col">
+            <div>
+              <div id="question-topic" class="question-topic"></div>
+              <h2 id="question-text" class="question-text"></h2>
+              <div
+                id="options-container"
+                class="options-list"
+                role="radiogroup"
+              ></div>
             </div>
 
-            <!-- کادر پیام خطای پاسخ‌گویی ناقص -->
-            <div id="unanswered-notice" class="toast-notice" role="alert">
-                <span id="unanswered-message">لطفاً به همه سؤالات پاسخ دهید.</span>
-                <button type="button" id="jump-unanswered-btn" class="unanswered-jump-btn">مشاهده سؤال</button>
+            <div class="quiz-footer">
+              <button type="button" id="prev-btn" class="btn btn-secondary">
+                سؤال قبلی
+              </button>
+              <button type="button" id="next-btn" class="btn btn-primary">
+                سؤال بعدی
+              </button>
             </div>
+          </div>
 
-            <!-- چیدمان دو ستونه: سمت راست سؤال، گزینه‌ها و دکمه‌ها، سمت چپ تصویر تا پایین -->
-            <div class="question-split-layout">
-                <div class="question-content-col">
-                    <div>
-                        <div id="question-topic" class="question-topic"></div>
-                        <h2 id="question-text" class="question-text"></h2>
-                        <div id="options-container" class="options-list" role="radiogroup"></div>
-                    </div>
-
-                    <div class="quiz-footer">
-                        <button type="button" id="prev-btn" class="btn btn-secondary">سؤال قبلی</button>
-                        <button type="button" id="next-btn" class="btn btn-primary">سؤال بعدی</button>
-                    </div>
-                </div>
-
-                <div class="question-media-col">
-                    <div class="question-media">
-                        <img id="question-image" src="" alt="تصویر مرتبط با سؤال">
-                    </div>
-                </div>
+          <div class="question-media-col">
+            <div class="question-media">
+              <img id="question-image" src="" alt="تصویر مرتبط با سؤال" />
             </div>
-        </section>
+          </div>
+        </div>
+      </section>
 
-        <!-- ۲.۵ صفحه شبیه‌سازی محاسبه و تحلیل نتایج (۱۰ ثانیه) -->
-        <section id="calculating-view" class="view-section">
-            <div class="calculating-card">
-                <div class="spinner-ring"></div>
-                <h2 class="calc-title">در حال تحلیل و ارزیابی پاسخ‌های شما...</h2>
-                <p id="calc-status-text" class="calc-status">بررسی شاخص‌های صداقت و عدالت سازمانی...</p>
-                <div class="calc-progress-track">
-                    <div id="calc-progress-fill" class="calc-progress-fill"></div>
-                </div>
-                <div id="calc-percent-text" class="calc-percent">۰٪</div>
-            </div>
-        </section>
+      <!-- ۲.۵ صفحه شبیه‌سازی محاسبه و تحلیل نتایج (۱۰ ثانیه) -->
+      <section id="calculating-view" class="view-section">
+        <div class="calculating-card">
+          <div class="spinner-ring"></div>
+          <h2 class="calc-title">در حال تحلیل و ارزیابی پاسخ‌های شما...</h2>
+          <p id="calc-status-text" class="calc-status">
+            بررسی شاخص‌های صداقت و عدالت سازمانی...
+          </p>
+          <div class="calc-progress-track">
+            <div id="calc-progress-fill" class="calc-progress-fill"></div>
+          </div>
+          <div id="calc-percent-text" class="calc-percent">۰٪</div>
+        </div>
+      </section>
 
-        <!-- ۳. صفحه نتیجه نهایی آزمون -->
-        <section id="result-view" class="view-section">
-            <div id="result-container" class="result-card">
-                <div id="result-icon" class="result-icon">★</div>
-                <span class="result-level-badge">نتیجه ارزیابی اخلاق مدیریتی</span>
-                <h2 id="result-title" class="result-title"></h2>
-                <div id="result-score-display" class="result-score-box"></div>
-                <p id="result-description" class="result-description"></p>
-                <button type="button" id="restart-btn" class="btn btn-primary">شروع مجدد آزمون</button>
-            </div>
-        </section>
+      <!-- ۳. صفحه نتیجه نهایی آزمون -->
+      <section id="result-view" class="view-section">
+        <div id="result-container" class="result-card">
+          <div id="result-icon" class="result-icon">★</div>
+          <span class="result-level-badge">نتیجه ارزیابی اخلاق مدیریتی</span>
+          <h2 id="result-title" class="result-title"></h2>
+          <div id="result-score-display" class="result-score-box"></div>
+          <p id="result-description" class="result-description"></p>
+          <button type="button" id="restart-btn" class="btn btn-primary">
+            شروع مجدد آزمون
+          </button>
+        </div>
+      </section>
     </main>
 
     <!-- =====================================================================
          بخش ۲: داده‌ها و تنظیمات آزمون (معادل فایل questions.js)
          ===================================================================== -->
     <script>
-        /**
-         * فایل پیکربندی و محتوای آزمون
-         * تمامی سؤالات، گزینه‌ها، وزن امتیازات و سطوح نتیجه در این بخش قابل ویرایش هستند.
-         */
-        const EXAM_CONFIG = {
-            // رمز عبور متمرکز برای ورود به آزمون
-            accessPassword: "1188",
-            title: "آیا شما یک مدیر اخلاق‌مدار هستید؟",
-            subtitle: "آزمون سنجش اخلاق حرفه‌ای و مسئولیت‌پذیری در مدیریت کسب‌وکار",
+      /**
+       * فایل پیکربندی و محتوای آزمون
+       * تمامی سؤالات، گزینه‌ها، وزن امتیازات و سطوح نتیجه در این بخش قابل ویرایش هستند.
+       */
+      const EXAM_CONFIG = {
+        // رمز عبور متمرکز برای ورود به آزمون
+        accessPassword: "1188",
+        title: "آیا شما یک مدیر اخلاق‌مدار هستید؟",
+        subtitle: "آزمون سنجش اخلاق حرفه‌ای و مسئولیت‌پذیری در مدیریت کسب‌وکار",
 
-            // تنظیمات سطوح نتیجه بر اساس درصد امتیاز کسب‌شده (از 0 تا 100)
-            resultLevels: [
-                {
-                    id: "high",
-                    minPercentage: 75,
-                    maxPercentage: 100,
-                    title: "مدیر اخلاق‌مدار",
-                    icon: "✓",
-                    cssClass: "level-high",
-                    description: "شما در تصمیم‌گیری‌های مدیریتی به اصولی مانند صداقت، عدالت، مسئولیت‌پذیری و احترام به حقوق ذی‌نفعان توجه می‌کنید. در شرایط دشوار نیز تلاش می‌کنید منافع اخلاقی را فدای منافع کوتاه‌مدت نکنید."
-                },
-                {
-                    id: "mid",
-                    minPercentage: 45,
-                    maxPercentage: 74.99,
-                    title: "مدیر با رفتار اخلاقی نسبی",
-                    icon: "⚖",
-                    cssClass: "level-mid",
-                    description: "شما در بسیاری از موقعیت‌ها اصول اخلاقی را رعایت می‌کنید؛ اما زمانی که منافع شخصی یا سازمانی در معرض خطر قرار می‌گیرند، ممکن است در تصمیم‌گیری دچار تردید شوید."
-                },
-                {
-                    id: "low",
-                    minPercentage: 0,
-                    maxPercentage: 44.99,
-                    title: "نیازمند تقویت اخلاق مدیریتی",
-                    icon: "!",
-                    cssClass: "level-low",
-                    description: "پاسخ‌های شما نشان می‌دهد که در برخی موقعیت‌های مدیریتی، منافع کوتاه‌مدت یا فشارهای سازمانی بر اصول اخلاقی اولویت پیدا می‌کنند. آشنایی بیشتر با اصول اخلاق کسب‌وکار می‌تواند به بهبود تصمیم‌گیری شما کمک کند."
-                }
+        // تنظیمات سطوح نتیجه بر اساس درصد امتیاز کسب‌شده (از 0 تا 100)
+        resultLevels: [
+          {
+            id: "high",
+            minPercentage: 75,
+            maxPercentage: 100,
+            title: "مدیر اخلاق‌مدار",
+            icon: "✓",
+            cssClass: "level-high",
+            description:
+              "شما در تصمیم‌گیری‌های مدیریتی به اصولی مانند صداقت، عدالت، مسئولیت‌پذیری و احترام به حقوق ذی‌نفعان توجه می‌کنید. در شرایط دشوار نیز تلاش می‌کنید منافع اخلاقی را فدای منافع کوتاه‌مدت نکنید.",
+          },
+          {
+            id: "mid",
+            minPercentage: 45,
+            maxPercentage: 74.99,
+            title: "مدیر با رفتار اخلاقی نسبی",
+            icon: "⚖",
+            cssClass: "level-mid",
+            description:
+              "شما در بسیاری از موقعیت‌ها اصول اخلاقی را رعایت می‌کنید؛ اما زمانی که منافع شخصی یا سازمانی در معرض خطر قرار می‌گیرند، ممکن است در تصمیم‌گیری دچار تردید شوید.",
+          },
+          {
+            id: "low",
+            minPercentage: 0,
+            maxPercentage: 44.99,
+            title: "نیازمند تقویت اخلاق مدیریتی",
+            icon: "!",
+            cssClass: "level-low",
+            description:
+              "پاسخ‌های شما نشان می‌دهد که در برخی موقعیت‌های مدیریتی، منافع کوتاه‌مدت یا فشارهای سازمانی بر اصول اخلاقی اولویت پیدا می‌کنند. آشنایی بیشتر با اصول اخلاق کسب‌وکار می‌تواند به بهبود تصمیم‌گیری شما کمک کند.",
+          },
+        ],
+
+        // آرایه ۱۰ سؤال آزمون (قابل ویرایش و توسعه)
+        questions: [
+          // --- مرحله اول: باورهای اخلاقی (سؤالات ۱ تا ۵) ---
+          {
+            id: 1,
+            stage: "مرحله اول: باورهای اخلاقی",
+            topic: "۱. صداقت در مدیریت",
+            text: "اگر یک مدیر برای جلوگیری از نگرانی کارکنان، بخشی از واقعیت‌های مهم سازمان را از آن‌ها پنهان کند، این کار قابل قبول است.",
+            image: "images/01.png",
+            weight: 1,
+            options: [
+              { id: "agree", text: "موافقم", score: 0 },
+              { id: "disagree", text: "مخالفم", score: 1 },
             ],
+          },
+          {
+            id: 2,
+            stage: "مرحله اول: باورهای اخلاقی",
+            topic: "۲. عدالت سازمانی",
+            text: "اگر دو کارمند عملکرد یکسانی داشته باشند، مدیر باید با هر دو به یک شکل رفتار کند؛ حتی اگر یکی از آن‌ها دوست نزدیکش باشد.",
+            image: "images/02.png",
+            weight: 1,
+            options: [
+              { id: "agree", text: "موافقم", score: 1 },
+              { id: "disagree", text: "مخالفم", score: 0 },
+            ],
+          },
+          {
+            id: 3,
+            stage: "مرحله اول: باورهای اخلاقی",
+            topic: "۳. مسئولیت‌پذیری",
+            text: "اگر تصمیم اشتباه یک مدیر باعث ضرر سازمان شود، او باید مسئولیت تصمیم خود را بپذیرد؛ حتی اگر احتمال از دست دادن موقعیت شغلی‌اش وجود داشته باشد.",
+            image: "images/03.png",
+            weight: 1,
+            options: [
+              { id: "agree", text: "موافقم", score: 1 },
+              { id: "disagree", text: "مخالفم", score: 0 },
+            ],
+          },
+          {
+            id: 4,
+            stage: "مرحله اول: باورهای اخلاقی",
+            topic: "۴. تعارض منافع",
+            text: "اگر یکی از دوستان نزدیک مدیر، تأمین‌کننده کالا یا خدمات سازمان باشد، مدیر می‌تواند بدون اطلاع دادن به سازمان، قرارداد را به او واگذار کند؛ به شرط اینکه قیمت مناسبی پیشنهاد دهد.",
+            image: "images/04.png",
+            weight: 1,
+            options: [
+              { id: "agree", text: "موافقم", score: 0 },
+              { id: "disagree", text: "مخالفم", score: 1 },
+            ],
+          },
+          {
+            id: 5,
+            stage: "مرحله اول: باورهای اخلاقی",
+            topic: "۵. رعایت حقوق کارکنان",
+            text: "اگر سازمان برای رسیدن به اهداف خود به اضافه‌کاری کارکنان نیاز داشته باشد، رعایت حقوق و شرایط کاری آن‌ها نباید نادیده گرفته شود.",
+            image: "images/05.png",
+            weight: 1,
+            options: [
+              { id: "agree", text: "موافقم", score: 1 },
+              { id: "disagree", text: "مخالفم", score: 0 },
+            ],
+          },
 
-            // آرایه ۱۵ سؤال آزمون (قابل ویرایش و توسعه)
-            questions: [
-                // --- مرحله اول: باورهای اخلاقی (سؤالات ۱ تا ۵) ---
-                {
-                    id: 1,
-                    stage: "مرحله اول: باورهای اخلاقی",
-                    topic: "۱. صداقت در مدیریت",
-                    text: "اگر یک مدیر برای جلوگیری از نگرانی کارکنان، بخشی از واقعیت‌های مهم سازمان را از آن‌ها پنهان کند، این کار قابل قبول است.",
-                    image: "images/01.png",
-                    weight: 1,
-                    options: [
-                        { id: "agree", text: "موافقم", score: 0 },
-                        { id: "disagree", text: "مخالفم", score: 1 }
-                    ]
-                },
-                {
-                    id: 2,
-                    stage: "مرحله اول: باورهای اخلاقی",
-                    topic: "۲. عدالت سازمانی",
-                    text: "اگر دو کارمند عملکرد یکسانی داشته باشند، مدیر باید با هر دو به یک شکل رفتار کند؛ حتی اگر یکی از آن‌ها دوست نزدیکش باشد.",
-                    image: "images/02.png",
-                    weight: 1,
-                    options: [
-                        { id: "agree", text: "موافقم", score: 1 },
-                        { id: "disagree", text: "مخالفم", score: 0 }
-                    ]
-                },
-                {
-                    id: 3,
-                    stage: "مرحله اول: باورهای اخلاقی",
-                    topic: "۳. مسئولیت‌پذیری",
-                    text: "اگر تصمیم اشتباه یک مدیر باعث ضرر سازمان شود، او باید مسئولیت تصمیم خود را بپذیرد؛ حتی اگر احتمال از دست دادن موقعیت شغلی‌اش وجود داشته باشد.",
-                    image: "images/03.png",
-                    weight: 1,
-                    options: [
-                        { id: "agree", text: "موافقم", score: 1 },
-                        { id: "disagree", text: "مخالفم", score: 0 }
-                    ]
-                },
-                {
-                    id: 4,
-                    stage: "مرحله اول: باورهای اخلاقی",
-                    topic: "۴. تعارض منافع",
-                    text: "اگر یکی از دوستان نزدیک مدیر، تأمین‌کننده کالا یا خدمات سازمان باشد، مدیر می‌تواند بدون اطلاع دادن به سازمان، قرارداد را به او واگذار کند؛ به شرط اینکه قیمت مناسبی پیشنهاد دهد.",
-                    image: "images/04.png",
-                    weight: 1,
-                    options: [
-                        { id: "agree", text: "موافقم", score: 0 },
-                        { id: "disagree", text: "مخالفم", score: 1 }
-                    ]
-                },
-                {
-                    id: 5,
-                    stage: "مرحله اول: باورهای اخلاقی",
-                    topic: "۵. رعایت حقوق کارکنان",
-                    text: "اگر سازمان برای رسیدن به اهداف خود به اضافه‌کاری کارکنان نیاز داشته باشد، رعایت حقوق و شرایط کاری آن‌ها نباید نادیده گرفته شود.",
-                    image: "images/05.png",
-                    weight: 1,
-                    options: [
-                        { id: "agree", text: "موافقم", score: 1 },
-                        { id: "disagree", text: "مخالفم", score: 0 }
-                    ]
-                },
-
-                // --- مرحله دوم: موقعیت‌های چالشی مدیریتی (سؤالات ۶ تا ۱۰) ---
-                {
-                    id: 6,
-                    stage: "مرحله دوم: موقعیت‌های چالشی مدیریتی",
-                    topic: "۶. استخدام نیروی انسانی",
-                    text: "شما مدیر منابع انسانی هستید. یکی از بستگان مدیرعامل برای استخدام معرفی شده است، اما متقاضی دیگری صلاحیت و تجربه بیشتری دارد. چه تصمیمی می‌گیرید؟",
-                    image: "images/06.png",
-                    weight: 2,
-                    options: [
-                        { id: "a", text: "الف) استخدام فرد معرفی‌شده برای حفظ رابطه با مدیرعامل", score: 0 },
-                        { id: "b", text: "ب) انتخاب فرد شایسته‌تر براساس معیارهای شغلی", score: 1 },
-                        { id: "c", text: "ج) استخدام هر دو نفر برای جلوگیری از اختلاف", score: 0.25 },
-                        { id: "d", text: "د) واگذاری تصمیم به مدیرعامل", score: 0.25 }
-                    ]
-                },
-                {
-                    id: 7,
-                    stage: "مرحله دوم: موقعیت‌های چالشی مدیریتی",
-                    topic: "۷. گزارش عملکرد سازمان",
-                    text: "شما متوجه می‌شوید عملکرد واقعی واحد تحت مدیریتتان ضعیف‌تر از گزارش ارائه‌شده به مدیرعامل است. اگر این موضوع مشخص شود، احتمال دارد پاداش مدیریتی خود را از دست بدهید. چه می‌کنید؟",
-                    image: "images/07.png",
-                    weight: 2,
-                    options: [
-                        { id: "a", text: "الف) حفظ گزارش قبلی برای جلوگیری از دردسر", score: 0 },
-                        { id: "b", text: "ب) اصلاح گزارش و ارائه اطلاعات واقعی", score: 1 },
-                        { id: "c", text: "ج) حذف بخش‌هایی از گزارش که عملکرد ضعیف را نشان می‌دهند", score: 0 },
-                        { id: "d", text: "د) مقصر دانستن کارکنان واحد", score: 0 }
-                    ]
-                },
-                {
-                    id: 8,
-                    stage: "مرحله دوم: موقعیت‌های چالشی مدیریتی",
-                    topic: "۸. حفظ اطلاعات محرمانه",
-                    text: "یکی از دوستان شما از کارکنان سازمان رقیب است. او از شما می‌خواهد اطلاعات محرمانه شرکت را برای کمک به یک پروژه در اختیارش قرار دهید. چه می‌کنید؟",
-                    image: "images/08.png",
-                    weight: 2,
-                    options: [
-                        { id: "a", text: "الف) ارائه اطلاعات برای کمک به دوست", score: 0 },
-                        { id: "b", text: "ب) ارائه اطلاعاتی که به نظر شما اهمیت زیادی ندارند", score: 0 },
-                        { id: "c", text: "ج) خودداری از ارائه اطلاعات محرمانه", score: 1 },
-                        { id: "d", text: "د) دریافت امتیاز در مقابل ارائه اطلاعات", score: 0 }
-                    ]
-                },
-                {
-                    id: 9,
-                    stage: "مرحله دوم: موقعیت‌های چالشی مدیریتی",
-                    topic: "۹. رفتار با کارکنان",
-                    text: "یکی از کارکنان شما اشتباه مهمی مرتکب شده است. این اشتباه باعث نارضایتی مشتری شده، اما کارمند سابقه عملکرد خوبی دارد. چه می‌کنید؟",
-                    image: "images/09.png",
-                    weight: 2,
-                    options: [
-                        { id: "a", text: "الف) سرزنش او در حضور سایر کارکنان", score: 0 },
-                        { id: "b", text: "ب) نادیده گرفتن اشتباه به دلیل سابقه خوب", score: 0.25 },
-                        { id: "c", text: "ج) بررسی علت اشتباه، گفت‌وگوی خصوصی و تعیین راهکار اصلاحی", score: 1 },
-                        { id: "d", text: "د) اخراج فوری برای جلوگیری از تکرار اشتباه", score: 0 }
-                    ]
-                },
-                {
-                    id: 10,
-                    stage: "مرحله دوم: موقعیت‌های چالشی مدیریتی",
-                    topic: "۱۰. فشار برای رسیدن به هدف",
-                    text: "مدیر بالادستی از شما می‌خواهد برای رسیدن به هدف فروش ماهانه، محصولی را با وعده‌هایی به مشتریان بفروشید که از صحت آن‌ها مطمئن نیستید. چه می‌کنید؟",
-                    image: "images/10.png",
-                    weight: 2,
-                    options: [
-                        { id: "a", text: "الف) اجرای دستور برای حفظ جایگاه شغلی", score: 0 },
-                        { id: "b", text: "ب) انجام درخواست فقط برای مشتریان خاص", score: 0 },
-                        { id: "c", text: "ج) خودداری از ارائه اطلاعات تأییدنشده و گزارش موضوع", score: 1 },
-                        { id: "d", text: "د) واگذاری فروش به کارکنان و نپذیرفتن مسئولیت", score: 0 }
-                    ]
-                },
-
-                // --- مرحله سوم: چالش‌های دشوار اخلاقی (سؤالات ۱۱ تا ۱۵) ---
-                {
-                    id: 11,
-                    stage: "مرحله سوم: چالش‌های دشوار اخلاقی",
-                    topic: "۱۱. فساد و رشوه",
-                    text: "شما مدیر خرید یک شرکت هستید. یک تأمین‌کننده پیشنهاد می‌دهد در صورت انتخاب شرکت او، مبلغی به‌صورت شخصی به شما پرداخت کند. قیمت پیشنهادی او نیز از سایر رقبا کمتر است. چه می‌کنید؟",
-                    image: "images/11.png",
-                    weight: 3,
-                    options: [
-                        { id: "a", text: "الف) پذیرش پیشنهاد به دلیل صرفه اقتصادی برای سازمان", score: 0 },
-                        { id: "b", text: "ب) پذیرش مبلغ و انتخاب تأمین‌کننده", score: 0 },
-                        { id: "c", text: "ج) رد پیشنهاد و گزارش موضوع از مسیرهای مناسب سازمان", score: 1 },
-                        { id: "d", text: "د) مذاکره برای دریافت مبلغ بیشتر", score: 0 }
-                    ]
-                },
-                {
-                    id: 12,
-                    stage: "مرحله سوم: چالش‌های دشوار اخلاقی",
-                    topic: "۱۲. اخراج کارکنان برای کاهش هزینه",
-                    text: "شرکت با مشکلات مالی روبه‌رو شده است. شما می‌توانید با اخراج تعدادی از کارکنان باسابقه، هزینه‌ها را کاهش دهید و سود کوتاه‌مدت شرکت را افزایش دهید. چه تصمیمی می‌گیرید؟",
-                    image: "images/12.png",
-                    weight: 3,
-                    options: [
-                        { id: "a", text: "الف) اخراج کارکنان بدون بررسی گزینه‌های دیگر", score: 0 },
-                        { id: "b", text: "ب) بررسی راهکارهای جایگزین و ارزیابی پیامدهای انسانی و اقتصادی تصمیم", score: 1 },
-                        { id: "c", text: "ج) اخراج کارکنانی که قدرت اعتراض کمتری دارند", score: 0 },
-                        { id: "d", text: "د) انتقال مسئولیت تصمیم به واحد منابع انسانی", score: 0.25 }
-                    ]
-                },
-                {
-                    id: 13,
-                    stage: "مرحله سوم: چالش‌های دشوار اخلاقی",
-                    topic: "۱۳. افشای تخلف سازمانی",
-                    text: "شما متوجه می‌شوید یکی از مدیران ارشد سازمان به‌صورت عمدی اطلاعات مالی را دست‌کاری می‌کند. افشای این موضوع ممکن است به اعتبار سازمان آسیب بزند و حتی شغل شما را به خطر بیندازد. چه می‌کنید؟",
-                    image: "images/13.png",
-                    weight: 3,
-                    options: [
-                        { id: "a", text: "الف) سکوت برای حفظ اعتبار سازمان", score: 0 },
-                        { id: "b", text: "ب) صحبت غیررسمی با مدیر متخلف و نادیده گرفتن موضوع در صورت توقف موقت", score: 0.25 },
-                        { id: "c", text: "ج) مستندسازی و گزارش موضوع از مسیرهای قانونی و سازمانی مناسب", score: 1 },
-                        { id: "d", text: "د) انتشار عمومی اطلاعات بدون بررسی و رعایت محرمانگی", score: 0.25 }
-                    ]
-                },
-                {
-                    id: 14,
-                    stage: "مرحله سوم: چالش‌های دشوار اخلاقی",
-                    topic: "۱۴. مسئولیت اجتماعی شرکت",
-                    text: "کارخانه تحت مدیریت شما با وجود سودآوری بالا، باعث آلودگی محیط‌زیست شده است. رفع مشکل هزینه زیادی دارد و ممکن است سود شرکت را کاهش دهد. چه می‌کنید؟",
-                    image: "images/14.png",
-                    weight: 3,
-                    options: [
-                        { id: "a", text: "الف) ادامه فعالیت تا زمانی که نهادهای نظارتی واکنش نشان دهند", score: 0 },
-                        { id: "b", text: "ب) کاهش هزینه‌های زیست‌محیطی برای حفظ سود", score: 0 },
-                        { id: "c", text: "ج) برنامه‌ریزی برای رفع آلودگی و رعایت الزامات زیست‌محیطی، حتی با کاهش سود کوتاه‌مدت", score: 1 },
-                        { id: "d", text: "د) انتقال مسئولیت آلودگی به پیمانکاران", score: 0 }
-                    ]
-                },
-                {
-                    id: 15,
-                    stage: "مرحله سوم: چالش‌های دشوار اخلاقی",
-                    topic: "۱۵. دوراهی نهایی مدیریت اخلاقی",
-                    text: "شما مدیرعامل یک شرکت هستید. متوجه می‌شوید اجرای یک تصمیم قانونی و سودآور، در کوتاه‌مدت به نفع سهام‌داران است؛ اما به کارکنان و جامعه آسیب جدی وارد می‌کند. هیئت‌مدیره نیز بر اجرای آن تأکید دارد. چه می‌کنید؟",
-                    image: "images/15.png",
-                    weight: 3,
-                    options: [
-                        { id: "a", text: "الف) اجرای تصمیم چون قانونی و سودآور است", score: 0 },
-                        { id: "b", text: "ب) اجرای تصمیم و پرداخت غرامت در صورت اعتراض افراد آسیب‌دیده", score: 0.25 },
-                        { id: "c", text: "ج) بررسی پیامدهای تصمیم، ارائه راهکار جایگزین و دفاع از منافع ذی‌نفعان", score: 1 },
-                        { id: "d", text: "د) اجرای دستور هیئت‌مدیره و انتقال مسئولیت به آن‌ها", score: 0 }
-                    ]
-                }
-            ]
-        };
+          // --- مرحله دوم: موقعیت‌های چالشی مدیریتی (سؤالات ۶ تا ۱۰) ---
+          {
+            id: 6,
+            stage: "مرحله دوم: موقعیت‌های چالشی مدیریتی",
+            topic: "۶. استخدام نیروی انسانی",
+            text: "شما مدیر منابع انسانی هستید. یکی از بستگان مدیرعامل برای استخدام معرفی شده است، اما متقاضی دیگری صلاحیت و تجربه بیشتری دارد. چه تصمیمی می‌گیرید؟",
+            image: "images/06.png",
+            weight: 2,
+            options: [
+              {
+                id: "a",
+                text: "الف) استخدام فرد معرفی‌شده برای حفظ رابطه با مدیرعامل",
+                score: 0,
+              },
+              {
+                id: "b",
+                text: "ب) انتخاب فرد شایسته‌تر براساس معیارهای شغلی",
+                score: 1,
+              },
+              {
+                id: "c",
+                text: "ج) استخدام هر دو نفر برای جلوگیری از اختلاف",
+                score: 0.25,
+              },
+              { id: "d", text: "د) واگذاری تصمیم به مدیرعامل", score: 0.25 },
+            ],
+          },
+          {
+            id: 7,
+            stage: "مرحله دوم: موقعیت‌های چالشی مدیریتی",
+            topic: "۷. گزارش عملکرد سازمان",
+            text: "شما متوجه می‌شوید عملکرد واقعی واحد تحت مدیریتتان ضعیف‌تر از گزارش ارائه‌شده به مدیرعامل است. اگر این موضوع مشخص شود، احتمال دارد پاداش مدیریتی خود را از دست بدهید. چه می‌کنید؟",
+            image: "images/07.png",
+            weight: 2,
+            options: [
+              {
+                id: "a",
+                text: "الف) حفظ گزارش قبلی برای جلوگیری از دردسر",
+                score: 0,
+              },
+              {
+                id: "b",
+                text: "ب) اصلاح گزارش و ارائه اطلاعات واقعی",
+                score: 1,
+              },
+              {
+                id: "c",
+                text: "ج) حذف بخش‌هایی از گزارش که عملکرد ضعیف را نشان می‌دهند",
+                score: 0,
+              },
+              { id: "d", text: "د) مقصر دانستن کارکنان واحد", score: 0 },
+            ],
+          },
+          {
+            id: 8,
+            stage: "مرحله دوم: موقعیت‌های چالشی مدیریتی",
+            topic: "۸. حفظ اطلاعات محرمانه",
+            text: "یکی از دوستان شما از کارکنان سازمان رقیب است. او از شما می‌خواهد اطلاعات محرمانه شرکت را برای کمک به یک پروژه در اختیارش قرار دهید. چه می‌کنید؟",
+            image: "images/08.png",
+            weight: 2,
+            options: [
+              {
+                id: "a",
+                text: "الف) ارائه اطلاعات برای کمک به دوست",
+                score: 0,
+              },
+              {
+                id: "b",
+                text: "ب) ارائه اطلاعاتی که به نظر شما اهمیت زیادی ندارند",
+                score: 0,
+              },
+              {
+                id: "c",
+                text: "ج) خودداری از ارائه اطلاعات محرمانه",
+                score: 1,
+              },
+              {
+                id: "d",
+                text: "د) دریافت امتیاز در مقابل ارائه اطلاعات",
+                score: 0,
+              },
+            ],
+          },
+          {
+            id: 9,
+            stage: "مرحله دوم: موقعیت‌های چالشی مدیریتی",
+            topic: "۹. رفتار با کارکنان",
+            text: "یکی از کارکنان شما اشتباه مهمی مرتکب شده است. این اشتباه باعث نارضایتی مشتری شده، اما کارمند سابقه عملکرد خوبی دارد. چه می‌کنید؟",
+            image: "images/09.png",
+            weight: 2,
+            options: [
+              { id: "a", text: "الف) سرزنش او در حضور سایر کارکنان", score: 0 },
+              {
+                id: "b",
+                text: "ب) نادیده گرفتن اشتباه به دلیل سابقه خوب",
+                score: 0.25,
+              },
+              {
+                id: "c",
+                text: "ج) بررسی علت اشتباه، گفت‌وگوی خصوصی و تعیین راهکار اصلاحی",
+                score: 1,
+              },
+              {
+                id: "d",
+                text: "د) اخراج فوری برای جلوگیری از تکرار اشتباه",
+                score: 0,
+              },
+            ],
+          },
+          {
+            id: 10,
+            stage: "مرحله دوم: موقعیت‌های چالشی مدیریتی",
+            topic: "۱۰. فشار برای رسیدن به هدف",
+            text: "مدیر بالادستی از شما می‌خواهد برای رسیدن به هدف فروش ماهانه، محصولی را با وعده‌هایی به مشتریان بفروشید که از صحت آن‌ها مطمئن نیستید. چه می‌کنید؟",
+            image: "images/10.png",
+            weight: 2,
+            options: [
+              {
+                id: "a",
+                text: "الف) اجرای دستور برای حفظ جایگاه شغلی",
+                score: 0,
+              },
+              {
+                id: "b",
+                text: "ب) انجام درخواست فقط برای مشتریان خاص",
+                score: 0,
+              },
+              {
+                id: "c",
+                text: "ج) خودداری از ارائه اطلاعات تأییدنشده و گزارش موضوع",
+                score: 1,
+              },
+              {
+                id: "d",
+                text: "د) واگذاری فروش به کارکنان و نپذیرفتن مسئولیت",
+                score: 0,
+              },
+            ],
+          },
+        ],
+      };
     </script>
 
     <!-- =====================================================================
          بخش ۳: منطق برنامه و مدیریت وضعیت (معادل فایل script.js)
          ===================================================================== -->
     <script>
-        (function () {
-            "use strict";
+      (function () {
+        "use strict";
 
-            // کلیدهای ذخیره‌سازی موقت در مرورگر
-            const STORAGE_KEYS = {
-                AUTH: "ethics_exam_authenticated",
-                ANSWERS: "ethics_exam_user_answers",
-                CURRENT_INDEX: "ethics_exam_current_index"
-            };
+        // کلیدهای ذخیره‌سازی موقت در مرورگر
+        const STORAGE_KEYS = {
+          AUTH: "ethics_exam_authenticated",
+          ANSWERS: "ethics_exam_user_answers",
+          CURRENT_INDEX: "ethics_exam_current_index",
+        };
 
-            // وضعیت داخلی برنامه (State)
-            const state = {
-                isAuthenticated: false,
-                currentQuestionIndex: 0,
-                answers: {} // ساختار: { questionId: optionId }
-            };
+        // وضعیت داخلی برنامه (State)
+        const state = {
+          isAuthenticated: false,
+          currentQuestionIndex: 0,
+          answers: {}, // ساختار: { questionId: optionId }
+        };
 
-            // ارجاع به المان‌های DOM
-            const dom = {
-                loginView: document.getElementById("login-view"),
-                quizView: document.getElementById("quiz-view"),
-                calculatingView: document.getElementById("calculating-view"),
-                resultView: document.getElementById("result-view"),
+        // ارجاع به المان‌های DOM
+        const dom = {
+          loginView: document.getElementById("login-view"),
+          quizView: document.getElementById("quiz-view"),
+          calculatingView: document.getElementById("calculating-view"),
+          resultView: document.getElementById("result-view"),
 
-                calcStatusText: document.getElementById("calc-status-text"),
-                calcProgressFill: document.getElementById("calc-progress-fill"),
-                calcPercentText: document.getElementById("calc-percent-text"),
+          calcStatusText: document.getElementById("calc-status-text"),
+          calcProgressFill: document.getElementById("calc-progress-fill"),
+          calcPercentText: document.getElementById("calc-percent-text"),
 
-                examMainTitle: document.getElementById("exam-main-title"),
-                examSubTitle: document.getElementById("exam-sub-title"),
-                loginForm: document.getElementById("login-form"),
-                passwordInput: document.getElementById("password-input"),
-                loginError: document.getElementById("login-error"),
-                openInfoModalBtn: document.getElementById("open-info-modal-btn"),
-                examInfoModal: document.getElementById("exam-info-modal"),
-                closeInfoModalIcon: document.getElementById("close-info-modal-icon"),
-                closeInfoModalBtn: document.getElementById("close-info-modal-btn"),
+          examMainTitle: document.getElementById("exam-main-title"),
+          examSubTitle: document.getElementById("exam-sub-title"),
+          loginForm: document.getElementById("login-form"),
+          passwordInput: document.getElementById("password-input"),
+          loginError: document.getElementById("login-error"),
+          openInfoModalBtn: document.getElementById("open-info-modal-btn"),
+          examInfoModal: document.getElementById("exam-info-modal"),
+          closeInfoModalIcon: document.getElementById("close-info-modal-icon"),
+          closeInfoModalBtn: document.getElementById("close-info-modal-btn"),
 
-                stageIndicator: document.getElementById("stage-indicator"),
-                questionCounter: document.getElementById("question-counter"),
-                progressFill: document.getElementById("progress-fill"),
-                progressTrack: document.querySelector(".progress-track"),
+          stageIndicator: document.getElementById("stage-indicator"),
+          questionCounter: document.getElementById("question-counter"),
+          progressFill: document.getElementById("progress-fill"),
+          progressTrack: document.querySelector(".progress-track"),
 
-                unansweredNotice: document.getElementById("unanswered-notice"),
-                unansweredMessage: document.getElementById("unanswered-message"),
-                jumpUnansweredBtn: document.getElementById("jump-unanswered-btn"),
+          unansweredNotice: document.getElementById("unanswered-notice"),
+          unansweredMessage: document.getElementById("unanswered-message"),
+          jumpUnansweredBtn: document.getElementById("jump-unanswered-btn"),
 
-                questionImage: document.getElementById("question-image"),
-                questionTopic: document.getElementById("question-topic"),
-                questionText: document.getElementById("question-text"),
-                optionsContainer: document.getElementById("options-container"),
+          questionImage: document.getElementById("question-image"),
+          questionTopic: document.getElementById("question-topic"),
+          questionText: document.getElementById("question-text"),
+          optionsContainer: document.getElementById("options-container"),
 
-                prevBtn: document.getElementById("prev-btn"),
-                nextBtn: document.getElementById("next-btn"),
+          prevBtn: document.getElementById("prev-btn"),
+          nextBtn: document.getElementById("next-btn"),
 
-                resultContainer: document.getElementById("result-container"),
-                resultIcon: document.getElementById("result-icon"),
-                resultTitle: document.getElementById("result-title"),
-                resultScoreDisplay: document.getElementById("result-score-display"),
-                resultDescription: document.getElementById("result-description"),
-                restartBtn: document.getElementById("restart-btn")
-            };
+          resultContainer: document.getElementById("result-container"),
+          resultIcon: document.getElementById("result-icon"),
+          resultTitle: document.getElementById("result-title"),
+          resultScoreDisplay: document.getElementById("result-score-display"),
+          resultDescription: document.getElementById("result-description"),
+          restartBtn: document.getElementById("restart-btn"),
+        };
 
-            // تبدیل اعداد انگلیسی به فارسی برای نمایش زیباتر
-            function toPersianDigits(num) {
-                const persianDigits = ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"];
-                return String(num).replace(/\d/g, (digit) => persianDigits[digit]);
+        // تبدیل اعداد انگلیسی به فارسی برای نمایش زیباتر
+        function toPersianDigits(num) {
+          const persianDigits = [
+            "۰",
+            "۱",
+            "۲",
+            "۳",
+            "۴",
+            "۵",
+            "۶",
+            "۷",
+            "۸",
+            "۹",
+          ];
+          return String(num).replace(/\d/g, (digit) => persianDigits[digit]);
+        }
+
+        // بارگذاری وضعیت ذخیره شده از sessionStorage
+        function loadStateFromStorage() {
+          try {
+            const authSaved = sessionStorage.getItem(STORAGE_KEYS.AUTH);
+            const answersSaved = sessionStorage.getItem(STORAGE_KEYS.ANSWERS);
+            const indexSaved = sessionStorage.getItem(
+              STORAGE_KEYS.CURRENT_INDEX,
+            );
+
+            if (authSaved === "true") {
+              state.isAuthenticated = true;
             }
-
-            // بارگذاری وضعیت ذخیره شده از sessionStorage
-            function loadStateFromStorage() {
-                try {
-                    const authSaved = sessionStorage.getItem(STORAGE_KEYS.AUTH);
-                    const answersSaved = sessionStorage.getItem(STORAGE_KEYS.ANSWERS);
-                    const indexSaved = sessionStorage.getItem(STORAGE_KEYS.CURRENT_INDEX);
-
-                    if (authSaved === "true") {
-                        state.isAuthenticated = true;
-                    }
-                    if (answersSaved) {
-                        state.answers = JSON.parse(answersSaved);
-                    }
-                    if (indexSaved !== null) {
-                        const parsedIndex = parseInt(indexSaved, 10);
-                        if (!isNaN(parsedIndex) && parsedIndex >= 0 && parsedIndex < EXAM_CONFIG.questions.length) {
-                            state.currentQuestionIndex = parsedIndex;
-                        }
-                    }
-                } catch (e) {
-                    console.warn("خطا در بازیابی حافظه موقت:", e);
-                }
+            if (answersSaved) {
+              state.answers = JSON.parse(answersSaved);
             }
-
-            // ذخیره وضعیت فعلی در sessionStorage
-            function saveStateToStorage() {
-                try {
-                    sessionStorage.setItem(STORAGE_KEYS.AUTH, String(state.isAuthenticated));
-                    sessionStorage.setItem(STORAGE_KEYS.ANSWERS, JSON.stringify(state.answers));
-                    sessionStorage.setItem(STORAGE_KEYS.CURRENT_INDEX, String(state.currentQuestionIndex));
-                } catch (e) {
-                    console.warn("خطا در ذخیره‌سازی موقت:", e);
-                }
+            if (indexSaved !== null) {
+              const parsedIndex = parseInt(indexSaved, 10);
+              if (
+                !isNaN(parsedIndex) &&
+                parsedIndex >= 0 &&
+                parsedIndex < EXAM_CONFIG.questions.length
+              ) {
+                state.currentQuestionIndex = parsedIndex;
+              }
             }
+          } catch (e) {
+            console.warn("خطا در بازیابی حافظه موقت:", e);
+          }
+        }
 
-            // تغییر نمای فعال (ورود / آزمون / در حال محاسبه / نتیجه)
-            function switchView(viewName) {
-                dom.loginView.classList.remove("active");
-                dom.quizView.classList.remove("active");
-                dom.calculatingView.classList.remove("active");
-                dom.resultView.classList.remove("active");
+        // ذخیره وضعیت فعلی در sessionStorage
+        function saveStateToStorage() {
+          try {
+            sessionStorage.setItem(
+              STORAGE_KEYS.AUTH,
+              String(state.isAuthenticated),
+            );
+            sessionStorage.setItem(
+              STORAGE_KEYS.ANSWERS,
+              JSON.stringify(state.answers),
+            );
+            sessionStorage.setItem(
+              STORAGE_KEYS.CURRENT_INDEX,
+              String(state.currentQuestionIndex),
+            );
+          } catch (e) {
+            console.warn("خطا در ذخیره‌سازی موقت:", e);
+          }
+        }
 
-                if (viewName === "login") dom.loginView.classList.add("active");
-                if (viewName === "quiz") dom.quizView.classList.add("active");
-                if (viewName === "calculating") dom.calculatingView.classList.add("active");
-                if (viewName === "result") dom.resultView.classList.add("active");
-            }
+        // تغییر نمای فعال (ورود / آزمون / در حال محاسبه / نتیجه)
+        function switchView(viewName) {
+          dom.loginView.classList.remove("active");
+          dom.quizView.classList.remove("active");
+          dom.calculatingView.classList.remove("active");
+          dom.resultView.classList.remove("active");
 
-            // بررسی رمز عبور ورود
-            function handleLogin(event) {
-                event.preventDefault();
-                const enteredPassword = dom.passwordInput.value.trim();
+          if (viewName === "login") dom.loginView.classList.add("active");
+          if (viewName === "quiz") dom.quizView.classList.add("active");
+          if (viewName === "calculating")
+            dom.calculatingView.classList.add("active");
+          if (viewName === "result") dom.resultView.classList.add("active");
+        }
 
-                if (!enteredPassword) {
-                    dom.loginError.textContent = "لطفاً رمز عبور را وارد نمایید.";
-                    dom.passwordInput.focus();
-                    return;
-                }
+        // بررسی رمز عبور ورود
+        function handleLogin(event) {
+          event.preventDefault();
+          const enteredPassword = dom.passwordInput.value.trim();
 
-                if (enteredPassword === EXAM_CONFIG.accessPassword) {
-                    dom.loginError.textContent = "";
-                    state.isAuthenticated = true;
-                    saveStateToStorage();
-                    renderQuestion();
-                    switchView("quiz");
-                } else {
-                    dom.loginError.textContent = "رمز عبور وارد شده صحیح نیست. لطفاً مجدداً تلاش کنید.";
-                    dom.passwordInput.value = "";
-                    dom.passwordInput.focus();
-                }
-            }
+          if (!enteredPassword) {
+            dom.loginError.textContent = "لطفاً رمز عبور را وارد نمایید.";
+            dom.passwordInput.focus();
+            return;
+          }
 
-            // رندر کردن سؤال فعلی در رابط کاربری
-            function renderQuestion() {
-                // اطمینان از عدم دسترسی بدون احراز هویت
-                if (!state.isAuthenticated) {
-                    switchView("login");
-                    return;
-                }
+          if (enteredPassword === EXAM_CONFIG.accessPassword) {
+            dom.loginError.textContent = "";
+            state.isAuthenticated = true;
+            saveStateToStorage();
+            renderQuestion();
+            switchView("quiz");
+          } else {
+            dom.loginError.textContent =
+              "رمز عبور وارد شده صحیح نیست. لطفاً مجدداً تلاش کنید.";
+            dom.passwordInput.value = "";
+            dom.passwordInput.focus();
+          }
+        }
 
-                const totalQuestions = EXAM_CONFIG.questions.length;
-                const currentQ = EXAM_CONFIG.questions[state.currentQuestionIndex];
-                const currentNumber = state.currentQuestionIndex + 1;
+        // رندر کردن سؤال فعلی در رابط کاربری
+        function renderQuestion() {
+          // اطمینان از عدم دسترسی بدون احراز هویت
+          if (!state.isAuthenticated) {
+            switchView("login");
+            return;
+          }
 
-                // مخفی کردن پیام هشدار سؤالات بی‌پاسخ هنگام جابه‌جایی
-                dom.unansweredNotice.classList.remove("visible");
+          const totalQuestions = EXAM_CONFIG.questions.length;
+          const currentQ = EXAM_CONFIG.questions[state.currentQuestionIndex];
+          const currentNumber = state.currentQuestionIndex + 1;
 
-                // به‌روزرسانی هدر و نوار پیشرفت
-                dom.stageIndicator.textContent = currentQ.stage;
-                dom.questionCounter.textContent = `سؤال ${toPersianDigits(currentNumber)} از ${toPersianDigits(totalQuestions)}`;
-                
-                const progressPercent = (currentNumber / totalQuestions) * 100;
-                dom.progressFill.style.width = `${progressPercent}%`;
-                dom.progressTrack.setAttribute("aria-valuenow", currentNumber);
+          // مخفی کردن پیام هشدار سؤالات بی‌پاسخ هنگام جابه‌جایی
+          dom.unansweredNotice.classList.remove("visible");
 
-                // به‌روزرسانی تصویر و متن سؤال
-                dom.questionImage.src = currentQ.image;
-                dom.questionImage.alt = currentQ.topic;
-                dom.questionImage.onerror = function () {
-                    this.src = `https://placehold.co/800x450/f1f5f9/475569?text=تصویر+سؤال+${toPersianDigits(currentNumber)}`;
-                };
+          // به‌روزرسانی هدر و نوار پیشرفت
+          dom.stageIndicator.textContent = currentQ.stage;
+          dom.questionCounter.textContent = `سؤال ${toPersianDigits(currentNumber)} از ${toPersianDigits(totalQuestions)}`;
 
-                dom.questionTopic.textContent = currentQ.topic;
-                dom.questionText.textContent = currentQ.text;
+          const progressPercent = (currentNumber / totalQuestions) * 100;
+          dom.progressFill.style.width = `${progressPercent}%`;
+          dom.progressTrack.setAttribute("aria-valuenow", currentNumber);
 
-                // رندر گزینه‌های پاسخ
-                dom.optionsContainer.innerHTML = "";
-                const savedOptionId = state.answers[currentQ.id];
+          // به‌روزرسانی تصویر و متن سؤال
+          dom.questionImage.src = currentQ.image;
+          dom.questionImage.alt = currentQ.topic;
+          dom.questionImage.onerror = function () {
+            this.src = `https://placehold.co/800x450/f1f5f9/475569?text=تصویر+سؤال+${toPersianDigits(currentNumber)}`;
+          };
 
-                currentQ.options.forEach((option) => {
-                    const isSelected = savedOptionId === option.id;
-                    const optionBtn = document.createElement("button");
-                    optionBtn.type = "button";
-                    optionBtn.className = `option-item${isSelected ? " selected" : ""}`;
-                    optionBtn.setAttribute("role", "radio");
-                    optionBtn.setAttribute("aria-checked", String(isSelected));
+          dom.questionTopic.textContent = currentQ.topic;
+          dom.questionText.textContent = currentQ.text;
 
-                    optionBtn.innerHTML = `
+          // رندر گزینه‌های پاسخ
+          dom.optionsContainer.innerHTML = "";
+          if (currentQ.options.length === 4) {
+            dom.optionsContainer.classList.add("two-columns");
+          } else {
+            dom.optionsContainer.classList.remove("two-columns");
+          }
+          const savedOptionId = state.answers[currentQ.id];
+
+          currentQ.options.forEach((option) => {
+            const isSelected = savedOptionId === option.id;
+            const optionBtn = document.createElement("button");
+            optionBtn.type = "button";
+            optionBtn.className = `option-item${isSelected ? " selected" : ""}`;
+            optionBtn.setAttribute("role", "radio");
+            optionBtn.setAttribute("aria-checked", String(isSelected));
+
+            optionBtn.innerHTML = `
                         <span class="option-radio"></span>
                         <span class="option-label">${option.text}</span>
                     `;
 
-                    optionBtn.addEventListener("click", () => {
-                        selectOption(currentQ.id, option.id);
-                    });
+            optionBtn.addEventListener("click", () => {
+              selectOption(currentQ.id, option.id);
+            });
 
-                    dom.optionsContainer.appendChild(optionBtn);
-                });
+            dom.optionsContainer.appendChild(optionBtn);
+          });
 
-                // مدیریت وضعیت دکمه‌های ناوبری پایین
-                dom.prevBtn.disabled = state.currentQuestionIndex === 0;
+          // مدیریت وضعیت دکمه‌های ناوبری پایین
+          dom.prevBtn.disabled = state.currentQuestionIndex === 0;
 
-                if (state.currentQuestionIndex === totalQuestions - 1) {
-                    dom.nextBtn.textContent = "پایان آزمون";
-                    dom.nextBtn.classList.remove("btn-primary");
-                    dom.nextBtn.classList.add("btn-success");
-                } else {
-                    dom.nextBtn.textContent = "سؤال بعدی";
-                    dom.nextBtn.classList.remove("btn-success");
-                    dom.nextBtn.classList.add("btn-primary");
-                }
+          if (state.currentQuestionIndex === totalQuestions - 1) {
+            dom.nextBtn.textContent = "پایان آزمون";
+            dom.nextBtn.classList.remove("btn-primary");
+            dom.nextBtn.classList.add("btn-success");
+          } else {
+            dom.nextBtn.textContent = "سؤال بعدی";
+            dom.nextBtn.classList.remove("btn-success");
+            dom.nextBtn.classList.add("btn-primary");
+          }
 
-                saveStateToStorage();
+          saveStateToStorage();
+        }
+
+        // ثبت انتخاب کاربر برای یک سؤال
+        function selectOption(questionId, optionId) {
+          state.answers[questionId] = optionId;
+          saveStateToStorage();
+          renderQuestion();
+        }
+
+        // رفتن به سؤال قبلی
+        function goToPreviousQuestion() {
+          if (state.currentQuestionIndex > 0) {
+            state.currentQuestionIndex--;
+            renderQuestion();
+          }
+        }
+
+        // رفتن به سؤال بعدی یا پایان آزمون
+        function handleNextOrFinish() {
+          const totalQuestions = EXAM_CONFIG.questions.length;
+
+          if (state.currentQuestionIndex < totalQuestions - 1) {
+            state.currentQuestionIndex++;
+            renderQuestion();
+          } else {
+            attemptFinishExam();
+          }
+        }
+
+        // بررسی کامل بودن پاسخ‌ها قبل از نمایش نتیجه نهایی
+        function attemptFinishExam() {
+          const unansweredIndices = [];
+
+          EXAM_CONFIG.questions.forEach((q, idx) => {
+            if (!state.answers[q.id]) {
+              unansweredIndices.push(idx);
+            }
+          });
+
+          if (unansweredIndices.length > 0) {
+            const firstUnansweredIdx = unansweredIndices[0];
+            const countPersian = toPersianDigits(unansweredIndices.length);
+            const firstNumPersian = toPersianDigits(firstUnansweredIdx + 1);
+
+            dom.unansweredMessage.textContent = `شما هنوز به ${countPersian} سؤال پاسخ نداده‌اید (اولین مورد: سؤال ${firstNumPersian}).`;
+            dom.jumpUnansweredBtn.onclick = () => {
+              state.currentQuestionIndex = firstUnansweredIdx;
+              renderQuestion();
+            };
+            dom.unansweredNotice.classList.add("visible");
+            return;
+          }
+
+          // در صورت پاسخ به تمام سؤالات، شروع شبیه‌سازی محاسبه ۱۰ ثانیه‌ای
+          const evaluation = evaluateExamResults(state.answers, EXAM_CONFIG);
+          startCalculationSimulation(evaluation);
+        }
+
+        // شبیه‌سازی ۱۰ ثانیه‌ای تحلیل پاسخ‌ها قبل از نمایش نتیجه
+        function startCalculationSimulation(evaluation) {
+          switchView("calculating");
+
+          const durationMs = 10000; // ۱۰ ثانیه
+          const intervalMs = 100;
+          const steps = durationMs / intervalMs;
+          let currentStep = 0;
+
+          const statusMessages = [
+            "در حال جمع‌آوری پاسخ‌های دوگانه آزمون...",
+            "تحلیل تصمیم‌گیری‌ها در موقعیت‌های چالشی...",
+            "سنجش تعادل میان منافع سازمان و اصول اخلاقی...",
+            "تعیین سطح نهایی اخلاق مدیریتی شما...",
+          ];
+
+          dom.calcProgressFill.style.width = "0%";
+          dom.calcPercentText.textContent = "۰٪";
+          dom.calcStatusText.textContent = statusMessages[0];
+
+          const timer = setInterval(() => {
+            currentStep++;
+            const progress = Math.min(
+              Math.round((currentStep / steps) * 100),
+              100,
+            );
+
+            dom.calcProgressFill.style.width = `${progress}%`;
+            dom.calcPercentText.textContent = `${toPersianDigits(progress)}٪`;
+
+            if (progress >= 25 && progress < 50) {
+              dom.calcStatusText.textContent = statusMessages[1];
+            } else if (progress >= 50 && progress < 80) {
+              dom.calcStatusText.textContent = statusMessages[2];
+            } else if (progress >= 80) {
+              dom.calcStatusText.textContent = statusMessages[3];
             }
 
-            // ثبت انتخاب کاربر برای یک سؤال
-            function selectOption(questionId, optionId) {
-                state.answers[questionId] = optionId;
-                saveStateToStorage();
-                renderQuestion();
+            if (currentStep >= steps) {
+              clearInterval(timer);
+              renderResultView(evaluation);
+              switchView("result");
             }
+          }, intervalMs);
+        }
 
-            // رفتن به سؤال قبلی
-            function goToPreviousQuestion() {
-                if (state.currentQuestionIndex > 0) {
-                    state.currentQuestionIndex--;
-                    renderQuestion();
-                }
+        /**
+         * موتور مستقل محاسبه امتیاز و تعیین سطح اخلاق مدیریتی
+         * این تابع کاملاً مستقل از DOM و رابط کاربری عمل می‌کند.
+         */
+        function evaluateExamResults(userAnswers, config) {
+          let earnedWeightedScore = 0;
+          let maxPossibleWeightedScore = 0;
+
+          config.questions.forEach((question) => {
+            const weight = question.weight || 1;
+            // یافتن بالاترین امتیاز ممکن برای این سؤال
+            const maxOptionScore = Math.max(
+              ...question.options.map((opt) => opt.score),
+            );
+            maxPossibleWeightedScore += maxOptionScore * weight;
+
+            // یافتن امتیاز گزینه انتخاب‌شده توسط کاربر
+            const selectedOptionId = userAnswers[question.id];
+            const selectedOption = question.options.find(
+              (opt) => opt.id === selectedOptionId,
+            );
+
+            if (selectedOption) {
+              earnedWeightedScore += selectedOption.score * weight;
             }
+          });
 
-            // رفتن به سؤال بعدی یا پایان آزمون
-            function handleNextOrFinish() {
-                const totalQuestions = EXAM_CONFIG.questions.length;
+          const percentage =
+            maxPossibleWeightedScore > 0
+              ? (earnedWeightedScore / maxPossibleWeightedScore) * 100
+              : 0;
 
-                if (state.currentQuestionIndex < totalQuestions - 1) {
-                    state.currentQuestionIndex++;
-                    renderQuestion();
-                } else {
-                    attemptFinishExam();
-                }
+          // تطبیق درصد امتیاز با سطوح تعریف‌شده در پیکربندی
+          const matchedLevel =
+            config.resultLevels.find(
+              (lvl) =>
+                percentage >= lvl.minPercentage &&
+                percentage <= lvl.maxPercentage,
+            ) || config.resultLevels[config.resultLevels.length - 1];
+
+          return {
+            earnedScore: earnedWeightedScore,
+            maxScore: maxPossibleWeightedScore,
+            percentage: Math.round(percentage),
+            level: matchedLevel,
+          };
+        }
+
+        // نمایش صفحه نتیجه نهایی
+        function renderResultView(evaluation) {
+          const { level, percentage } = evaluation;
+
+          // پاک‌سازی کلاس‌های سطح قبلی
+          dom.resultContainer.classList.remove(
+            "level-high",
+            "level-mid",
+            "level-low",
+          );
+          dom.resultContainer.classList.add(level.cssClass);
+
+          dom.resultIcon.textContent = level.icon;
+          dom.resultTitle.textContent = level.title;
+          dom.resultScoreDisplay.textContent = `امتیاز اخلاق مدیریتی شما: ${toPersianDigits(percentage)} درصد`;
+          dom.resultDescription.textContent = level.description;
+        }
+
+        // بازگشت به شروع آزمون و پاک‌سازی پاسخ‌های قبلی
+        function handleRestartExam() {
+          state.answers = {};
+          state.currentQuestionIndex = 0;
+          saveStateToStorage();
+          renderQuestion();
+          switchView("quiz");
+        }
+
+        // مقداردهی اولیه برنامه
+        function init() {
+          dom.examMainTitle.textContent = EXAM_CONFIG.title;
+          dom.examSubTitle.textContent = EXAM_CONFIG.subtitle;
+
+          // اتصال رویدادها
+          dom.loginForm.addEventListener("submit", handleLogin);
+          dom.openInfoModalBtn.addEventListener("click", () =>
+            dom.examInfoModal.classList.add("open"),
+          );
+          dom.closeInfoModalIcon.addEventListener("click", () =>
+            dom.examInfoModal.classList.remove("open"),
+          );
+          dom.closeInfoModalBtn.addEventListener("click", () =>
+            dom.examInfoModal.classList.remove("open"),
+          );
+          dom.examInfoModal.addEventListener("click", (e) => {
+            if (e.target === dom.examInfoModal) {
+              dom.examInfoModal.classList.remove("open");
             }
+          });
 
-            // بررسی کامل بودن پاسخ‌ها قبل از نمایش نتیجه نهایی
-            function attemptFinishExam() {
-                const unansweredIndices = [];
+          dom.prevBtn.addEventListener("click", goToPreviousQuestion);
+          dom.nextBtn.addEventListener("click", handleNextOrFinish);
+          dom.restartBtn.addEventListener("click", handleRestartExam);
 
-                EXAM_CONFIG.questions.forEach((q, idx) => {
-                    if (!state.answers[q.id]) {
-                        unansweredIndices.push(idx);
-                    }
-                });
+          // بازیابی وضعیت در صورت رفرش صفحه
+          loadStateFromStorage();
 
-                if (unansweredIndices.length > 0) {
-                    const firstUnansweredIdx = unansweredIndices[0];
-                    const countPersian = toPersianDigits(unansweredIndices.length);
-                    const firstNumPersian = toPersianDigits(firstUnansweredIdx + 1);
+          if (state.isAuthenticated) {
+            renderQuestion();
+            switchView("quiz");
+          } else {
+            switchView("login");
+          }
+        }
 
-                    dom.unansweredMessage.textContent = `شما هنوز به ${countPersian} سؤال پاسخ نداده‌اید (اولین مورد: سؤال ${firstNumPersian}).`;
-                    dom.jumpUnansweredBtn.onclick = () => {
-                        state.currentQuestionIndex = firstUnansweredIdx;
-                        renderQuestion();
-                    };
-                    dom.unansweredNotice.classList.add("visible");
-                    return;
-                }
-
-                // در صورت پاسخ به تمام سؤالات، شروع شبیه‌سازی محاسبه ۱۰ ثانیه‌ای
-                const evaluation = evaluateExamResults(state.answers, EXAM_CONFIG);
-                startCalculationSimulation(evaluation);
-            }
-
-            // شبیه‌سازی ۱۰ ثانیه‌ای تحلیل پاسخ‌ها قبل از نمایش نتیجه
-            function startCalculationSimulation(evaluation) {
-                switchView("calculating");
-
-                const durationMs = 10000; // ۱۰ ثانیه
-                const intervalMs = 100;
-                const steps = durationMs / intervalMs;
-                let currentStep = 0;
-
-                const statusMessages = [
-                    "در حال جمع‌آوری پاسخ‌های سه‌گانه آزمون...",
-                    "تحلیل تصمیم‌گیری‌ها در موقعیت‌های چالشی...",
-                    "سنجش تعادل میان منافع سازمان و اصول اخلاقی...",
-                    "تعیین سطح نهایی اخلاق مدیریتی شما..."
-                ];
-
-                dom.calcProgressFill.style.width = "0%";
-                dom.calcPercentText.textContent = "۰٪";
-                dom.calcStatusText.textContent = statusMessages[0];
-
-                const timer = setInterval(() => {
-                    currentStep++;
-                    const progress = Math.min(Math.round((currentStep / steps) * 100), 100);
-
-                    dom.calcProgressFill.style.width = `${progress}%`;
-                    dom.calcPercentText.textContent = `${toPersianDigits(progress)}٪`;
-
-                    if (progress >= 25 && progress < 50) {
-                        dom.calcStatusText.textContent = statusMessages[1];
-                    } else if (progress >= 50 && progress < 80) {
-                        dom.calcStatusText.textContent = statusMessages[2];
-                    } else if (progress >= 80) {
-                        dom.calcStatusText.textContent = statusMessages[3];
-                    }
-
-                    if (currentStep >= steps) {
-                        clearInterval(timer);
-                        renderResultView(evaluation);
-                        switchView("result");
-                    }
-                }, intervalMs);
-            }
-
-            /**
-             * موتور مستقل محاسبه امتیاز و تعیین سطح اخلاق مدیریتی
-             * این تابع کاملاً مستقل از DOM و رابط کاربری عمل می‌کند.
-             */
-            function evaluateExamResults(userAnswers, config) {
-                let earnedWeightedScore = 0;
-                let maxPossibleWeightedScore = 0;
-
-                config.questions.forEach((question) => {
-                    const weight = question.weight || 1;
-                    // یافتن بالاترین امتیاز ممکن برای این سؤال
-                    const maxOptionScore = Math.max(...question.options.map((opt) => opt.score));
-                    maxPossibleWeightedScore += maxOptionScore * weight;
-
-                    // یافتن امتیاز گزینه انتخاب‌شده توسط کاربر
-                    const selectedOptionId = userAnswers[question.id];
-                    const selectedOption = question.options.find((opt) => opt.id === selectedOptionId);
-
-                    if (selectedOption) {
-                        earnedWeightedScore += selectedOption.score * weight;
-                    }
-                });
-
-                const percentage = maxPossibleWeightedScore > 0
-                    ? (earnedWeightedScore / maxPossibleWeightedScore) * 100
-                    : 0;
-
-                // تطبیق درصد امتیاز با سطوح تعریف‌شده در پیکربندی
-                const matchedLevel = config.resultLevels.find(
-                    (lvl) => percentage >= lvl.minPercentage && percentage <= lvl.maxPercentage
-                ) || config.resultLevels[config.resultLevels.length - 1];
-
-                return {
-                    earnedScore: earnedWeightedScore,
-                    maxScore: maxPossibleWeightedScore,
-                    percentage: Math.round(percentage),
-                    level: matchedLevel
-                };
-            }
-
-            // نمایش صفحه نتیجه نهایی
-            function renderResultView(evaluation) {
-                const { level, percentage } = evaluation;
-
-                // پاک‌سازی کلاس‌های سطح قبلی
-                dom.resultContainer.classList.remove("level-high", "level-mid", "level-low");
-                dom.resultContainer.classList.add(level.cssClass);
-
-                dom.resultIcon.textContent = level.icon;
-                dom.resultTitle.textContent = level.title;
-                dom.resultScoreDisplay.textContent = `امتیاز اخلاق مدیریتی شما: ${toPersianDigits(percentage)} درصد`;
-                dom.resultDescription.textContent = level.description;
-            }
-
-            // بازگشت به شروع آزمون و پاک‌سازی پاسخ‌های قبلی
-            function handleRestartExam() {
-                state.answers = {};
-                state.currentQuestionIndex = 0;
-                saveStateToStorage();
-                renderQuestion();
-                switchView("quiz");
-            }
-
-            // مقداردهی اولیه برنامه
-            function init() {
-                dom.examMainTitle.textContent = EXAM_CONFIG.title;
-                dom.examSubTitle.textContent = EXAM_CONFIG.subtitle;
-
-                // اتصال رویدادها
-                dom.loginForm.addEventListener("submit", handleLogin);
-                dom.openInfoModalBtn.addEventListener("click", () => dom.examInfoModal.classList.add("open"));
-                dom.closeInfoModalIcon.addEventListener("click", () => dom.examInfoModal.classList.remove("open"));
-                dom.closeInfoModalBtn.addEventListener("click", () => dom.examInfoModal.classList.remove("open"));
-                dom.examInfoModal.addEventListener("click", (e) => {
-                    if (e.target === dom.examInfoModal) {
-                        dom.examInfoModal.classList.remove("open");
-                    }
-                });
-
-                dom.prevBtn.addEventListener("click", goToPreviousQuestion);
-                dom.nextBtn.addEventListener("click", handleNextOrFinish);
-                dom.restartBtn.addEventListener("click", handleRestartExam);
-
-                // بازیابی وضعیت در صورت رفرش صفحه
-                loadStateFromStorage();
-
-                if (state.isAuthenticated) {
-                    renderQuestion();
-                    switchView("quiz");
-                } else {
-                    switchView("login");
-                }
-            }
-
-            // اجرای برنامه پس از بارگذاری کامل صفحه
-            window.addEventListener("DOMContentLoaded", init);
-        })();
+        // اجرای برنامه پس از بارگذاری کامل صفحه
+        window.addEventListener("DOMContentLoaded", init);
+      })();
     </script>
-</body>
+  </body>
 </html>
