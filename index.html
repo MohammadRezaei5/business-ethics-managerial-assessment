@@ -79,6 +79,11 @@
         display: block;
       }
 
+      /* حذف فاصله بالای بخش آزمون تا تصویر به لبه بچسبد */
+      #quiz-view {
+        padding: 0;
+      }
+
       @keyframes fadeIn {
         from {
           opacity: 0;
@@ -206,42 +211,6 @@
         width: 100%;
       }
 
-      /* هدر و نوار پیشرفت آزمون */
-      .quiz-top-bar {
-        margin-bottom: 20px;
-      }
-
-      .progress-meta {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        font-size: 0.88rem;
-        color: var(--text-muted);
-        margin-bottom: 8px;
-        font-weight: 500;
-      }
-
-      .stage-label {
-        color: var(--primary-color);
-        font-weight: 700;
-      }
-
-      .progress-track {
-        width: 100%;
-        height: 7px;
-        background-color: #e2e8f0;
-        border-radius: 50px;
-        overflow: hidden;
-      }
-
-      .progress-fill {
-        height: 100%;
-        background-color: var(--primary-color);
-        width: 0%;
-        border-radius: 50px;
-        transition: width 0.35s ease;
-      }
-
       /* چیدمان عمودی: تصویر بالا، متن سؤال و گزینه‌ها پایین */
       .question-split-layout {
         display: grid;
@@ -253,6 +222,7 @@
         display: flex;
         flex-direction: column;
         justify-content: space-between;
+        padding: 0 40px 36px;
       }
 
       .question-media-col {
@@ -267,10 +237,10 @@
         aspect-ratio: 16 / 9;
         max-height: 150px;
         background-color: #f8fafc;
-        border-radius: var(--radius-md);
+        border-radius: 0;
         overflow: hidden;
-        border: 1px solid var(--border-color);
-        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+        border: none;
+        border-bottom: 1px solid var(--border-color);
       }
 
       .question-media img {
@@ -387,7 +357,7 @@
         padding: 12px 16px;
         border-radius: var(--radius-md);
         font-size: 0.9rem;
-        margin-bottom: 16px;
+        margin: 16px 40px 0;
         display: none;
         align-items: center;
         justify-content: space-between;
@@ -669,6 +639,15 @@
         .view-section {
           padding: 22px 18px;
         }
+        #quiz-view {
+          padding: 0;
+        }
+        .question-content-col {
+          padding: 0 18px 22px;
+        }
+        .toast-notice {
+          margin: 12px 18px 0;
+        }
         .options-list.two-columns {
           grid-template-columns: 1fr;
         }
@@ -776,24 +755,6 @@
 
       <!-- ۲. صفحه اجرای آزمون (تک‌سؤالی) -->
       <section id="quiz-view" class="view-section">
-        <div class="quiz-top-bar">
-          <div class="progress-meta">
-            <span id="stage-indicator" class="stage-label"
-              >مرحله اول: باورهای اخلاقی</span
-            >
-            <span id="question-counter">سؤال ۱ از ۱۰</span>
-          </div>
-          <div
-            class="progress-track"
-            role="progressbar"
-            aria-valuemin="1"
-            aria-valuemax="10"
-            aria-valuenow="1"
-          >
-            <div id="progress-fill" class="progress-fill"></div>
-          </div>
-        </div>
-
         <!-- کادر پیام خطای پاسخ‌گویی ناقص -->
         <div id="unanswered-notice" class="toast-notice" role="alert">
           <span id="unanswered-message">لطفاً به همه سؤالات پاسخ دهید.</span>
@@ -1164,11 +1125,6 @@
           closeInfoModalIcon: document.getElementById("close-info-modal-icon"),
           closeInfoModalBtn: document.getElementById("close-info-modal-btn"),
 
-          stageIndicator: document.getElementById("stage-indicator"),
-          questionCounter: document.getElementById("question-counter"),
-          progressFill: document.getElementById("progress-fill"),
-          progressTrack: document.querySelector(".progress-track"),
-
           unansweredNotice: document.getElementById("unanswered-notice"),
           unansweredMessage: document.getElementById("unanswered-message"),
           jumpUnansweredBtn: document.getElementById("jump-unanswered-btn"),
@@ -1309,14 +1265,6 @@
 
           // مخفی کردن پیام هشدار سؤالات بی‌پاسخ هنگام جابه‌جایی
           dom.unansweredNotice.classList.remove("visible");
-
-          // به‌روزرسانی هدر و نوار پیشرفت
-          dom.stageIndicator.textContent = currentQ.stage;
-          dom.questionCounter.textContent = `سؤال ${toPersianDigits(currentNumber)} از ${toPersianDigits(totalQuestions)}`;
-
-          const progressPercent = (currentNumber / totalQuestions) * 100;
-          dom.progressFill.style.width = `${progressPercent}%`;
-          dom.progressTrack.setAttribute("aria-valuenow", currentNumber);
 
           // به‌روزرسانی تصویر و متن سؤال
           dom.questionImage.src = currentQ.image;
