@@ -79,7 +79,6 @@
         display: block;
       }
 
-      /* حذف فاصله بالای بخش آزمون تا تصویر به لبه بچسبد */
       #quiz-view {
         padding: 0;
       }
@@ -211,42 +210,49 @@
         width: 100%;
       }
 
-      /* چیدمان عمودی: تصویر بالا، متن سؤال و گزینه‌ها پایین */
+      /* چیدمان دو ستونه: سؤالات سمت راست، باکس تصویر سمت چپ */
       .question-split-layout {
         display: grid;
-        grid-template-columns: 1fr;
-        gap: 24px;
+        grid-template-columns: 1.25fr 1fr;
+        gap: 32px;
+        align-items: stretch;
+        padding: 36px 40px;
       }
 
       .question-content-col {
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        padding: 0 40px 36px;
+        padding: 0;
       }
 
       .question-media-col {
         width: 100%;
         display: flex;
-        order: -1;
+        align-items: center;
+        justify-content: center;
       }
 
-      /* تصویر و محتوای سؤال */
+      /* باکس تصویر با نمایش کامل بدون برش خوردن */
       .question-media {
-        width: 100%;
-        aspect-ratio: 16 / 9;
-        max-height: 150px;
+        /* width: 100%;
+        height: 100%;
+        min-height: 360px; */
         background-color: #f8fafc;
-        border-radius: 0;
+        border-radius: var(--radius-md);
         overflow: hidden;
-        border: none;
-        border-bottom: 1px solid var(--border-color);
+        border: 1px solid var(--border-color);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        /* padding: 12px; */
+        box-shadow: rgba(0, 0, 0, 0.45) 0px 25px 20px -20px;
       }
 
       .question-media img {
         width: 100%;
         height: 100%;
-        object-fit: cover;
+        object-fit: contain;
         display: block;
       }
 
@@ -628,10 +634,16 @@
 
       @media (max-width: 860px) {
         .question-split-layout {
+          grid-template-columns: 1fr;
           gap: 20px;
+          padding: 24px 20px;
+        }
+        .question-media-col {
+          order: -1;
         }
         .question-media {
-          max-height: none;
+          min-height: auto;
+          aspect-ratio: 16 / 9;
         }
       }
 
@@ -643,7 +655,7 @@
           padding: 0;
         }
         .question-content-col {
-          padding: 0 18px 22px;
+          padding: 0;
         }
         .toast-notice {
           margin: 12px 18px 0;
@@ -767,7 +779,7 @@
           </button>
         </div>
 
-        <!-- چیدمان دو ستونه: سمت راست سؤال، گزینه‌ها و دکمه‌ها، سمت چپ تصویر تا پایین -->
+        <!-- چیدمان دو ستونه: سمت راست سؤال، گزینه‌ها و دکمه‌ها، سمت چپ تصویر کامل -->
         <div class="question-split-layout">
           <div class="question-content-col">
             <div>
@@ -1253,7 +1265,6 @@
 
         // رندر کردن سؤال فعلی در رابط کاربری
         function renderQuestion() {
-          // اطمینان از عدم دسترسی بدون احراز هویت
           if (!state.isAuthenticated) {
             switchView("login");
             return;
@@ -1263,10 +1274,8 @@
           const currentQ = EXAM_CONFIG.questions[state.currentQuestionIndex];
           const currentNumber = state.currentQuestionIndex + 1;
 
-          // مخفی کردن پیام هشدار سؤالات بی‌پاسخ هنگام جابه‌جایی
           dom.unansweredNotice.classList.remove("visible");
 
-          // به‌روزرسانی تصویر و متن سؤال
           dom.questionImage.src = currentQ.image;
           dom.questionImage.alt = currentQ.topic;
           dom.questionImage.onerror = function () {
@@ -1276,7 +1285,6 @@
           dom.questionTopic.textContent = currentQ.topic;
           dom.questionText.textContent = currentQ.text;
 
-          // رندر گزینه‌های پاسخ
           dom.optionsContainer.innerHTML = "";
           if (currentQ.options.length === 4) {
             dom.optionsContainer.classList.add("two-columns");
@@ -1305,7 +1313,6 @@
             dom.optionsContainer.appendChild(optionBtn);
           });
 
-          // مدیریت وضعیت دکمه‌های ناوبری پایین
           dom.prevBtn.disabled = state.currentQuestionIndex === 0;
 
           if (state.currentQuestionIndex === totalQuestions - 1) {
@@ -1321,14 +1328,12 @@
           saveStateToStorage();
         }
 
-        // ثبت انتخاب کاربر برای یک سؤال
         function selectOption(questionId, optionId) {
           state.answers[questionId] = optionId;
           saveStateToStorage();
           renderQuestion();
         }
 
-        // رفتن به سؤال قبلی
         function goToPreviousQuestion() {
           if (state.currentQuestionIndex > 0) {
             state.currentQuestionIndex--;
@@ -1336,7 +1341,6 @@
           }
         }
 
-        // رفتن به سؤال بعدی یا پایان آزمون
         function handleNextOrFinish() {
           const totalQuestions = EXAM_CONFIG.questions.length;
 
@@ -1348,7 +1352,6 @@
           }
         }
 
-        // بررسی کامل بودن پاسخ‌ها قبل از نمایش نتیجه نهایی
         function attemptFinishExam() {
           const unansweredIndices = [];
 
@@ -1372,16 +1375,14 @@
             return;
           }
 
-          // در صورت پاسخ به تمام سؤالات، شروع شبیه‌سازی محاسبه ۱۰ ثانیه‌ای
           const evaluation = evaluateExamResults(state.answers, EXAM_CONFIG);
           startCalculationSimulation(evaluation);
         }
 
-        // شبیه‌سازی ۱۰ ثانیه‌ای تحلیل پاسخ‌ها قبل از نمایش نتیجه
         function startCalculationSimulation(evaluation) {
           switchView("calculating");
 
-          const durationMs = 10000; // ۱۰ ثانیه
+          const durationMs = 10000;
           const intervalMs = 100;
           const steps = durationMs / intervalMs;
           let currentStep = 0;
@@ -1423,23 +1424,17 @@
           }, intervalMs);
         }
 
-        /**
-         * موتور مستقل محاسبه امتیاز و تعیین سطح اخلاق مدیریتی
-         * این تابع کاملاً مستقل از DOM و رابط کاربری عمل می‌کند.
-         */
         function evaluateExamResults(userAnswers, config) {
           let earnedWeightedScore = 0;
           let maxPossibleWeightedScore = 0;
 
           config.questions.forEach((question) => {
             const weight = question.weight || 1;
-            // یافتن بالاترین امتیاز ممکن برای این سؤال
             const maxOptionScore = Math.max(
               ...question.options.map((opt) => opt.score),
             );
             maxPossibleWeightedScore += maxOptionScore * weight;
 
-            // یافتن امتیاز گزینه انتخاب‌شده توسط کاربر
             const selectedOptionId = userAnswers[question.id];
             const selectedOption = question.options.find(
               (opt) => opt.id === selectedOptionId,
@@ -1455,7 +1450,6 @@
               ? (earnedWeightedScore / maxPossibleWeightedScore) * 100
               : 0;
 
-          // تطبیق درصد امتیاز با سطوح تعریف‌شده در پیکربندی
           const matchedLevel =
             config.resultLevels.find(
               (lvl) =>
@@ -1471,11 +1465,9 @@
           };
         }
 
-        // نمایش صفحه نتیجه نهایی
         function renderResultView(evaluation) {
           const { level, percentage } = evaluation;
 
-          // پاک‌سازی کلاس‌های سطح قبلی
           dom.resultContainer.classList.remove(
             "level-high",
             "level-mid",
@@ -1489,7 +1481,6 @@
           dom.resultDescription.textContent = level.description;
         }
 
-        // بازگشت به شروع آزمون و پاک‌سازی پاسخ‌های قبلی
         function handleRestartExam() {
           state.answers = {};
           state.currentQuestionIndex = 0;
@@ -1498,12 +1489,10 @@
           switchView("quiz");
         }
 
-        // مقداردهی اولیه برنامه
         function init() {
           dom.examMainTitle.textContent = EXAM_CONFIG.title;
           dom.examSubTitle.textContent = EXAM_CONFIG.subtitle;
 
-          // اتصال رویدادها
           dom.loginForm.addEventListener("submit", handleLogin);
           dom.openInfoModalBtn.addEventListener("click", () =>
             dom.examInfoModal.classList.add("open"),
@@ -1524,7 +1513,6 @@
           dom.nextBtn.addEventListener("click", handleNextOrFinish);
           dom.restartBtn.addEventListener("click", handleRestartExam);
 
-          // بازیابی وضعیت در صورت رفرش صفحه
           loadStateFromStorage();
 
           if (state.isAuthenticated) {
@@ -1535,7 +1523,6 @@
           }
         }
 
-        // اجرای برنامه پس از بارگذاری کامل صفحه
         window.addEventListener("DOMContentLoaded", init);
       })();
     </script>
